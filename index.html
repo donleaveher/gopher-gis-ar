@@ -149,6 +149,24 @@
     }
     #about { text-wrap: pretty; }
 
+    /* Find a campus building: a text field with a list of matches under it (a combobox).
+       The list is in the flow of the panel, not floating, so the scrolling panel never clips it. */
+    #find label { display: block; margin-bottom: 8px; font-weight: 600; }
+    #find-input {
+      width: 100%; height: 36px; padding: 0 10px; border: 1px solid var(--input-border); border-radius: 8px;
+      background: var(--card); color: inherit; font: inherit;
+    }
+    #find-input::placeholder { color: var(--muted-foreground); opacity: 1; }
+    #find-list {
+      margin: 6px 0 0; padding: 4px; list-style: none; max-height: 264px; overflow-y: auto; scrollbar-width: thin;
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-lg);
+    }
+    #find-list li { padding: 7px 10px; border-radius: 6px; cursor: pointer; overflow-wrap: anywhere; }
+    #find-list li:hover, #find-list li.active { background: var(--muted); }
+    #find-list small { color: var(--muted-foreground); }
+    #find-status { margin-top: 6px; font-size: 13px; }
+    #find-status:empty { display: none; }
+
     #facts { margin: 0; }
     #facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 9px 0; border-top: 1px solid var(--border); }
     #facts div:last-child { border-bottom: 1px solid var(--border); }
@@ -171,8 +189,9 @@
     #pick:empty { visibility: hidden; }   /* no options until the model has loaded; keeps its place */
     #search-status { margin-top: 8px; min-height: 1.5em; font-size: 13px; }   /* keeps its line while it is empty */
     @media (pointer: coarse) {
-      .tabs button, #search, #clear-search, #pick, #ar-button, .segments label { height: auto; min-height: 44px; }
-      #search, #pick { font-size: 16px; }   /* under 16px iOS zooms in on focus */
+      .tabs button, #search, #clear-search, #pick, #find-input, #ar-button, .segments label { height: auto; min-height: 44px; }
+      #search, #pick, #find-input { font-size: 16px; }   /* under 16px iOS zooms in on focus */
+      #find-list li { padding: 11px 10px; }
     }
 
     #ar-button {
@@ -330,10 +349,17 @@
     </header>
 
     <section>
+      <div id="find" hidden>
+        <label for="find-input">Find a campus building</label>
+        <input id="find-input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false"
+               aria-controls="find-list" aria-describedby="find-status" placeholder="Name, e.g. Coffman" autocomplete="off">
+        <ul id="find-list" role="listbox" aria-label="Campus buildings" hidden></ul>
+        <p id="find-status" class="muted" role="status"></p>
+      </div>
       <div class="tabs" role="tablist" aria-label="Model"></div>
       <p id="about" class="muted"></p>
       <fieldset id="building-search" hidden disabled>
-        <label for="search">Search buildings</label>
+        <label for="search">Search this model</label>
         <div class="search-controls">
           <input id="search" type="search" placeholder="Enter a building name" aria-describedby="search-status" autocomplete="off">
           <button id="clear-search" type="button">Clear</button>
@@ -346,6 +372,10 @@
         <div id="area-row" hidden><dt>Area</dt><dd id="area"></dd></div>
         <div><dt>Source</dt><dd id="source"></dd></div>
         <div><dt>License</dt><dd id="license"></dd></div>
+        <div class="building-row" hidden><dt>Building</dt><dd id="building-name"></dd></div>
+        <div class="building-row" hidden><dt>Height</dt><dd id="building-height"></dd></div>
+        <div class="building-row" hidden><dt>Footprint</dt><dd id="building-footprint"></dd></div>
+        <div class="building-row" hidden><dt>OpenStreetMap</dt><dd><a id="building-osm" target="_blank" rel="noopener">Look it up</a></dd></div>
       </dl>
     </section>
 
@@ -413,7 +443,13 @@
     //            and the options it was run with. groupByCategory false means one mesh per building, named after it,
     //            which turns on the building list, the search and click-to-highlight.
     // Models made from OpenStreetMap data need the license "© OpenStreetMap contributors".
+    //
+    // Campus buildings come from buildings.json, written with buildings/<OSM id>.glb by
+    // ar_buildings (plugins/ar/BuildingsMain.cpp). "Find a campus building" searches it and shows
+    // the chosen one like a model, at ?building=<OSM id>. Without buildings.json the field stays hidden.
     var models = [];                   // entries of models.json
+    var campus = null;                 // buildings.json: { license, neighbors, buildings: [{ id, name, file, ... }] }
+    var campusModels = {};             // OSM id -> the entry show() takes, made once so show() can tell it is the same
 
     var viewer = document.querySelector('model-viewer');
     var tabList = document.querySelector('[role="tablist"]');
@@ -467,6 +503,46 @@
       }
       pickList.value = picked ? viewer.model.materials.indexOf(picked) : '';
       note(picked ? picked.name || 'Unnamed building' : '');   // the list may be off screen on a phone
+      showBuilding();
+    }
+
+    // Size of each building in meters, by material index, read from the GLB itself:
+    // the POSITION accessor's min and max are its bounding box (glTF y is up).
+    var buildingSizes = {};
+    function readBuildingSizes(m) {
+      fetch(m.file).then(function (response) {
+        return response.arrayBuffer();
+      }).then(function (buffer) {
+        var jsonLength = new DataView(buffer).getUint32(12, true);   // first chunk is the JSON
+        var gltf = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 20, jsonLength)));
+        var sizes = {};
+        gltf.meshes.forEach(function (mesh) {
+          mesh.primitives.forEach(function (primitive) {
+            var box = gltf.accessors[primitive.attributes.POSITION];
+            if (primitive.material === undefined || !box.min) return;
+            sizes[primitive.material] = [0, 1, 2].map(function (i) { return (box.max[i] - box.min[i]) / m.scale; });
+          });
+        });
+        if (m !== current) return;     // another tab was opened meanwhile
+        buildingSizes = sizes;
+        showBuilding();
+      }).catch(function () {});       // the rows then just leave out the size
+    }
+
+    // Properties of the picked building, under the model's own facts.
+    function showBuilding() {
+      [].forEach.call(document.querySelectorAll('.building-row'), function (row) { row.hidden = !picked; });
+      if (!picked) return;
+      var name = picked.name || 'Unnamed building';
+      var size = buildingSizes[viewer.model.materials.indexOf(picked)];
+      byId('building-name').textContent = name;
+      byId('building-height').textContent = size ? Math.round(size[1]) + ' m' : '…';
+      byId('building-footprint').textContent = size ? Math.round(size[0]) + ' × ' + Math.round(size[2]) + ' m' : '…';
+      // Without a scale in models.json the size in meters is unknown (the sample models).
+      byId('building-height').parentNode.hidden = byId('building-footprint').parentNode.hidden = !current.scale;
+      var link = byId('building-osm');
+      link.parentNode.parentNode.hidden = !picked.name;
+      link.href = 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(picked.name + ', Minneapolis');
     }
 
     function drawQr() {
@@ -480,7 +556,9 @@
     function show(m) {
       if (m === current) return;       // same src again fires no load event
       current = m;
+      buildingSizes = {};
       pick(null);
+      if (m.groupByCategory === false && m.scale) readBuildingSizes(m);
       ready = false;
       note('Loading ' + m.title + '…', 'busy');
       arButton.disabled = true;
@@ -498,7 +576,7 @@
       byId('size').textContent = '…';
       byId('area-row').hidden = !(m.sizeMeters && m.scale);
       byId('area').textContent = byId('area-row').hidden ? '' :
-        m.sizeMeters + ' m square at 1:' + Math.round(1 / m.scale);
+        Math.round(m.sizeMeters) + ' m square at 1:' + Math.round(1 / m.scale);
       byId('license').textContent = m.license;
       byId('about').textContent = m.about;
       var source = byId('source');
@@ -506,14 +584,17 @@
       var el = source.appendChild(document.createElement(m.sourceUrl ? 'a' : 'span'));
       el.textContent = m.source;
       if (m.sourceUrl) el.href = m.sourceUrl;
-      tabs.forEach(function (tab) {
-        var selected = tab.dataset.model === m.id;
+      tabs.forEach(function (tab, i) {
+        var selected = !m.building && tab.dataset.model === m.id;   // a campus building has no tab
         tab.setAttribute('aria-selected', selected);
-        tab.tabIndex = selected ? 0 : -1;   // one stop in the Tab order; the arrow keys move between tabs
+        // One stop in the Tab order (the first tab when none is selected); the arrow keys move between tabs.
+        tab.tabIndex = selected || (m.building && i === 0) ? 0 : -1;
         if (selected) tabList.scrollLeft = tab.offsetLeft - (tabList.clientWidth - tab.offsetWidth) / 2;
       });
-      // Keeps the address shareable: ?model=hello opens the test block.
-      history.replaceState(null, '', m === models[0] ? location.pathname : '?model=' + encodeURIComponent(m.id));
+      byId('find-input').value = m.building ? m.title : '';
+      // Keeps the address shareable: ?model=hello opens the test block, ?building=<OSM id> a campus building.
+      history.replaceState(null, '', m.building ? '?building=' + m.building :
+        m === models[0] ? location.pathname : '?model=' + encodeURIComponent(m.id));
       drawQr();
     }
 
@@ -522,7 +603,7 @@
 
     viewer.addEventListener('load', function () {
       ready = true;
-      note('');
+      note(current.building ? current.title : '');
       arButton.disabled = false;
       var d = viewer.getDimensions();
       byId('size').textContent = [d.x, d.y, d.z].map(function (meters) {
@@ -624,9 +705,106 @@
       tab.click();
     });
 
-    fetch('models.json').then(function (response) {
-      return response.ok ? response.json() : null;
-    }).catch(function () { return null; }).then(function (list) {
+    // Find a campus building. The list shows every name that contains what was typed (case does
+    // not matter), those that start with it first; the arrow keys move through it, Enter opens one,
+    // Escape closes it.
+    var findInput = byId('find-input'), findList = byId('find-list');
+    var matches = [], active = -1;
+    function campusModel(b) {
+      if (!campusModels[b.id]) {
+        var around = campus.neighbors ? 'the buildings, streets and footpaths' : 'the streets and footpaths';
+        campusModels[b.id] = {
+          building: b.id, file: b.file, title: b.name, orbit: '-30deg 55deg 115%',
+          alt: b.name + ' at the University of Minnesota as a gold block, with ' + around + ' around it',
+          about: b.name + ' (in gold) with ' + around + ' up to 30 m around it, written by our exporter at 1:' +
+            Math.round(1 / b.scale) + '. In AR the plate is ' + Math.round(b.sizeMeters * b.scale * 100) + ' cm wide.',
+          source: 'OpenStreetMap', sourceUrl: 'https://www.openstreetmap.org/copyright',
+          license: campus.license || '© OpenStreetMap contributors',
+          sizeMeters: b.sizeMeters, scale: b.scale, groupByCategory: false
+        };
+      }
+      return campusModels[b.id];
+    }
+    function setActive(i) {
+      var items = findList.children;
+      if (items[active]) { items[active].classList.remove('active'); items[active].setAttribute('aria-selected', 'false'); }
+      active = i;
+      if (items[i]) {
+        items[i].classList.add('active');
+        items[i].setAttribute('aria-selected', 'true');
+        items[i].scrollIntoView({ block: 'nearest' });
+        findInput.setAttribute('aria-activedescendant', items[i].id);
+      } else {
+        findInput.removeAttribute('aria-activedescendant');
+      }
+    }
+    function closeFind() {
+      findList.hidden = true;
+      findInput.setAttribute('aria-expanded', 'false');
+      setActive(-1);
+    }
+    function updateFind() {
+      var text = findInput.value.trim().toLowerCase();
+      matches = !text ? [] : campus.buildings.filter(function (b) {
+        return b.name.toLowerCase().indexOf(text) >= 0;
+      }).sort(function (a, b) {
+        var aStarts = a.name.toLowerCase().indexOf(text) === 0, bStarts = b.name.toLowerCase().indexOf(text) === 0;
+        return aStarts !== bStarts ? (aStarts ? -1 : 1) : a.name.localeCompare(b.name);
+      });
+      findList.innerHTML = '';
+      active = -1;
+      matches.forEach(function (b, i) {
+        var li = findList.appendChild(document.createElement('li'));
+        li.id = 'find-' + i;
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', 'false');
+        li.textContent = b.name;
+        // Two buildings can share a name; the OSM id tells them apart.
+        if (campus.buildings.some(function (o) { return o !== b && o.name === b.name; })) {
+          li.appendChild(document.createElement('small')).textContent = ' · OSM ' + b.id;
+        }
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); });   // keep the focus in the field
+        li.addEventListener('click', function () { chooseFind(i); });
+      });
+      findList.hidden = !matches.length;
+      findInput.setAttribute('aria-expanded', matches.length > 0);
+      findInput.removeAttribute('aria-activedescendant');
+      byId('find-status').textContent = !text ? '' : matches.length ?
+        matches.length + (matches.length === 1 ? ' building' : ' buildings') : 'No campus building has that name';
+    }
+    function chooseFind(i) {
+      var b = matches[i];
+      closeFind();
+      byId('find-status').textContent = '';
+      if (b) show(campusModel(b));
+    }
+    findInput.addEventListener('input', updateFind);
+    findInput.addEventListener('focus', function () { if (findInput.value && (!current || findInput.value !== current.title)) updateFind(); });
+    findInput.addEventListener('blur', closeFind);
+    findInput.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (findList.hidden) updateFind();
+        if (!matches.length) return;
+        var step = e.key === 'ArrowDown' ? 1 : -1;
+        setActive(active < 0 ? (step > 0 ? 0 : matches.length - 1) : (active + step + matches.length) % matches.length);
+      } else if (e.key === 'Enter') {
+        if (findList.hidden || !matches.length) return;
+        e.preventDefault();
+        chooseFind(active < 0 ? 0 : active);
+      } else if (e.key === 'Escape' && !findList.hidden) {
+        e.preventDefault();   // the field's own Escape would also clear the text
+        closeFind();
+      }
+    });
+
+    function getJson(url) {
+      return fetch(url).then(function (response) {
+        return response.ok ? response.json() : null;
+      }).catch(function () { return null; });
+    }
+    Promise.all([getJson('models.json'), getJson('buildings.json')]).then(function (lists) {
+      var list = lists[0];
       if (!Array.isArray(list) || !list.length) {
         tabList.hidden = byId('facts').hidden = byId('ar').hidden = true;   // nothing to put in them
         byId('about').textContent = 'Could not load the list of models (models.json). Check your connection and reload the page.';
@@ -641,8 +819,14 @@
         tab.addEventListener('click', function () { show(m); });
         tabs.push(tab);
       });
-      var asked = new URLSearchParams(location.search).get('model');
-      show(models.filter(function (m) { return m.id === asked; })[0] || models[0]);
+      if (lists[1] && Array.isArray(lists[1].buildings) && lists[1].buildings.length) {
+        campus = lists[1];
+        byId('find').hidden = false;
+      }
+      var params = new URLSearchParams(location.search);
+      var building = campus && campus.buildings.filter(function (b) { return String(b.id) === params.get('building'); })[0];
+      show(building ? campusModel(building) :
+        models.filter(function (m) { return m.id === params.get('model'); })[0] || models[0]);
     });
   </script>
   <!-- Only the QR code needs it, so it must not hold up the page: after the script above, and async. -->
