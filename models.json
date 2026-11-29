@@ -40,24 +40,5 @@
     "sizeMeters": 153,
     "scale": 0.003264,
     "groupByCategory": false
-  },
-  {
-    "id": "building",
-    "file": "models/building.glb",
-    "title": "Building",
-    "alt": "3D model of a four-storey apartment building",
-    "about": "A sample model from an open-source kit, to compare with our own output.",
-    "source": "City Kit (Commercial) by Kenney",
-    "sourceUrl": "https://kenney.nl/assets/city-kit-commercial",
-    "license": "CC0"
-  },
-  {
-    "id": "hello",
-    "file": "models/hello.glb",
-    "title": "Test block",
-    "alt": "Test model: a maroon block with a gold marker on one corner",
-    "about": "Written by our GLB exporter to check scale and orientation. In AR it should be 20 cm wide and lie flat, with the gold marker on its north-east corner.",
-    "source": "Our exporter (glb_hello)",
-    "license": "Made by Group 24"
   }
 ]

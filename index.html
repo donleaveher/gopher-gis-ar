@@ -272,7 +272,13 @@
       width: 40px; height: 40px; padding: 0; border: 1px solid var(--border); border-radius: 12px;
       background: var(--card); color: inherit; box-shadow: var(--shadow-sm); cursor: pointer;
     }
-    #panel-toggle:hover { background: var(--muted); }
+    #panel-toggle:hover, #back:hover { background: var(--muted); }
+    /* On a campus building's page: back to the first model. Beside the panel button. */
+    #back {
+      position: absolute; z-index: 1; left: 64px; top: 16px; height: 40px; padding: 0 14px;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--card); color: inherit; font: inherit; font-weight: 500; box-shadow: var(--shadow-sm); cursor: pointer;
+    }
     @media (min-width: 768px) {
       /* visibility, not display: on wide screens the QR card lives in the panel but sits on the
          model view, and stays when the panel is hidden. */
@@ -320,6 +326,7 @@
       #app { grid-template-columns: minmax(0, 1fr); height: auto; }
       #stage { order: -1; height: 52svh; }
       #panel-toggle, #panel-resize { display: none; }   /* the panel is the page here, under the model */
+      #back { left: 16px; }
       #note { bottom: 36px; }   /* above the sheet's rounded edge */
       #panel {
         position: relative; margin-top: -20px; padding: 24px 20px 20px; gap: 24px;
@@ -422,6 +429,7 @@
     <button id="panel-toggle" type="button" aria-controls="panel" aria-expanded="true" aria-label="Hide the panel" title="Hide the panel">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
     </button>
+    <button id="back" type="button" hidden></button>
     <model-viewer alt=""
                   ar ar-modes="webxr scene-viewer quick-look"
                   camera-controls disable-tap camera-orbit="-35deg 70deg 170%" max-camera-orbit="auto auto 300%"
@@ -595,7 +603,8 @@
         if (selected) tabList.scrollLeft = tab.offsetLeft - (tabList.clientWidth - tab.offsetWidth) / 2;
       });
       byId('find-input').value = m.building ? m.title : '';
-      // Keeps the address shareable: ?model=hello opens the test block, ?building=<OSM id> a campus building.
+      byId('back').hidden = !m.building;
+      // Keeps the address shareable: ?model=coffman opens the Coffman model, ?building=<OSM id> a campus building.
       history.replaceState(null, '', m.building ? '?building=' + m.building :
         m === models[0] ? location.pathname : '?model=' + encodeURIComponent(m.id));
       drawQr();
@@ -671,6 +680,7 @@
       pick(material);
     });
     arButton.addEventListener('click', function () { viewer.activateAR(); });
+    byId('back').addEventListener('click', function () { show(models[0]); });
     [].forEach.call(document.querySelectorAll('input[name="theme"]'), function (radio) {
       radio.checked = radio.value === themeChoice;
       radio.addEventListener('change', function () {
@@ -797,6 +807,9 @@
     findInput.addEventListener('focus', function () { if (findInput.value && (!current || findInput.value !== current.title)) updateFind(); });
     findInput.addEventListener('blur', closeFind);
     findInput.addEventListener('keydown', function (e) {
+      // While an input method is composing (Chinese, Japanese…), Enter and the arrows choose a
+      // word in its own list. Safari reports the Enter that ends composing only by keyCode 229.
+      if (e.isComposing || e.keyCode === 229) return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
         if (findList.hidden) updateFind();
@@ -834,6 +847,7 @@
         tab.addEventListener('click', function () { show(m); });
         tabs.push(tab);
       });
+      byId('back').textContent = '← Back to ' + models[0].title;
       if (lists[1] && Array.isArray(lists[1].buildings) && lists[1].buildings.length) {
         campus = lists[1];
         byId('find').hidden = false;
