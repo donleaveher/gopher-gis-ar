@@ -461,6 +461,7 @@
     var current;                       // models.json entry of the model on screen
     var ready = false;                 // current has loaded (viewer.loaded lags behind a change of src)
     var picked = null, pickedColor;    // highlighted building's material, and its own color
+    var home = null;                   // on a campus building's page, that building: picked whenever no other is
     var touch = matchMedia('(pointer: coarse)').matches;
     function byId(id) { return document.getElementById(id); }
 
@@ -495,7 +496,7 @@
     // The highlight is part of the model, so it is also there in AR.
     function pick(material) {
       if (picked) picked.pbrMetallicRoughness.setBaseColorFactor(pickedColor);
-      picked = material && isBuilding(material) ? material : null;
+      picked = material && isBuilding(material) ? material : home;
       if (picked) {
         pickedColor = picked.pbrMetallicRoughness.baseColorFactor.slice();
         // Linear RGB of #ffcc33. The alpha of 1 makes the see-through building solid.
@@ -557,6 +558,7 @@
       if (m === current) return;       // same src again fires no load event
       current = m;
       buildingSizes = {};
+      home = null;
       pick(null);
       if (m.groupByCategory === false && m.scale) readBuildingSizes(m);
       ready = false;
@@ -566,7 +568,8 @@
       searchInput.value = '';
       // Only models with one mesh per building (groupByCategory false) have the search and the
       // list. They take their place now, so the panel does not jump, and work once it has loaded.
-      byId('building-search').hidden = m.groupByCategory !== false;
+      // A campus building's page has "Find a campus building" instead; a second search there is noise.
+      byId('building-search').hidden = m.groupByCategory !== false || !!m.building;
       byId('building-search').disabled = true;
       byId('search-status').textContent = '';
       pickList.innerHTML = '';
@@ -612,6 +615,18 @@
       document.body.classList.toggle('can-ar', viewer.canActivateAR);
       // A phone without AR is most often an in-app browser (opened from a chat or a QR scanner).
       if (touch && !viewer.canActivateAR) byId('qr-title').textContent = 'AR is not available in this browser';
+
+      // A campus building's page is about that building, so it starts picked (its height and
+      // footprint show) and comes back when the pick is cleared. The exporter wrote it solid gold
+      // (alpha 1; the others are see-through). Its own colour becomes a neighbour's blue, so that
+      // only one building is gold while a neighbour is picked.
+      if (current.building) {
+        home = viewer.model.materials.filter(function (material) {
+          return isBuilding(material) && material.pbrMetallicRoughness.baseColorFactor[3] === 1;
+        })[0] || null;
+        if (home) home.pbrMetallicRoughness.setBaseColorFactor([0.14, 0.4, 0.93, 0.82]);
+        pick(null);
+      }
 
       // The list does the same as clicking a building, and works from the keyboard.
       if (current.groupByCategory !== false) return;
