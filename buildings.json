@@ -6,8 +6,8 @@
    "lat": 44.9752799,
    "lon": -93.236294,
    "name": "Walter Library",
-   "scale": 0.004022325,
-   "sizeMeters": 124.3
+   "scale": 0.002137218,
+   "sizeMeters": 233.9
   },
   {
    "file": "buildings/23158781.glb",
@@ -15,8 +15,8 @@
    "lat": 44.9745111,
    "lon": -93.2342133,
    "name": "Murphy Hall",
-   "scale": 0.003913242,
-   "sizeMeters": 127.8
+   "scale": 0.001767897,
+   "sizeMeters": 282.8
   },
   {
    "file": "buildings/23158786.glb",
@@ -24,8 +24,8 @@
    "lat": 44.9758635,
    "lon": -93.2362753,
    "name": "Johnston Hall",
-   "scale": 0.003665097,
-   "sizeMeters": 136.4
+   "scale": 0.001737755,
+   "sizeMeters": 287.7
   },
   {
    "file": "buildings/24039199.glb",
@@ -33,8 +33,8 @@
    "lat": 44.9745028,
    "lon": -93.236231,
    "name": "Smith Hall",
-   "scale": 0.004134789,
-   "sizeMeters": 120.9
+   "scale": 0.00211737,
+   "sizeMeters": 236.1
   },
   {
    "file": "buildings/24108195.glb",
@@ -42,8 +42,8 @@
    "lat": 44.9759731,
    "lon": -93.2286756,
    "name": "University Avenue Parking Ramp",
-   "scale": 0.002643815,
-   "sizeMeters": 189.1
+   "scale": 0.001412223,
+   "sizeMeters": 354.1
   },
   {
    "file": "buildings/24108200.glb",
@@ -51,8 +51,8 @@
    "lat": 44.9722395,
    "lon": -93.2263688,
    "name": "Oak Street Parking Ramp",
-   "scale": 0.002210313,
-   "sizeMeters": 226.2
+   "scale": 0.001255979,
+   "sizeMeters": 398.1
   },
   {
    "file": "buildings/27440619.glb",
@@ -60,8 +60,8 @@
    "lat": 44.9787448,
    "lon": -93.2382863,
    "name": "Pattee Hall",
-   "scale": 0.004620435,
-   "sizeMeters": 108.2
+   "scale": 0.00190951,
+   "sizeMeters": 261.8
   },
   {
    "file": "buildings/27440623.glb",
@@ -69,8 +69,8 @@
    "lat": 44.9782516,
    "lon": -93.238045,
    "name": "Shevlin Hall",
-   "scale": 0.002740103,
-   "sizeMeters": 182.5
+   "scale": 0.002233586,
+   "sizeMeters": 223.9
   },
   {
    "file": "buildings/27440851.glb",
@@ -78,8 +78,8 @@
    "lat": 44.9719899,
    "lon": -93.2279313,
    "name": "Territorial Hall",
-   "scale": 0.003190147,
-   "sizeMeters": 156.7
+   "scale": 0.001478046,
+   "sizeMeters": 338.3
   },
   {
    "file": "buildings/28989390.glb",
@@ -87,8 +87,8 @@
    "lat": 44.9758724,
    "lon": -93.2344716,
    "name": "Morrill Hall",
-   "scale": 0.003239974,
-   "sizeMeters": 154.3
+   "scale": 0.001891496,
+   "sizeMeters": 264.3
   },
   {
    "file": "buildings/28989549.glb",
@@ -96,8 +96,8 @@
    "lat": 44.9753013,
    "lon": -93.2344513,
    "name": "Tate Laboratory of Physics",
-   "scale": 0.003350173,
-   "sizeMeters": 149.2
+   "scale": 0.0016177,
+   "sizeMeters": 309.1
   },
   {
    "file": "buildings/29060575.glb",
@@ -105,8 +105,8 @@
    "lat": 44.9705427,
    "lon": -93.2460469,
    "name": "19th Avenue Ramp",
-   "scale": 0.003014618,
-   "sizeMeters": 165.9
+   "scale": 0.001367683,
+   "sizeMeters": 365.6
   },
   {
    "file": "buildings/29060603.glb",
@@ -114,8 +114,8 @@
    "lat": 44.9709482,
    "lon": -93.2435856,
    "name": "O. Meredith Wilson Library",
-   "scale": 0.00321194,
-   "sizeMeters": 155.7
+   "scale": 0.001659564,
+   "sizeMeters": 301.3
   },
   {
    "file": "buildings/29060634.glb",
@@ -123,8 +123,8 @@
    "lat": 44.9742354,
    "lon": -93.2311059,
    "name": "Washington Avenue Parking Ramp",
-   "scale": 0.003008954,
-   "sizeMeters": 166.2
+   "scale": 0.001467106,
+   "sizeMeters": 340.8
   },
   {
    "file": "buildings/29120161.glb",
@@ -132,8 +132,8 @@
    "lat": 44.9739265,
    "lon": -93.2344397,
    "name": "Ford Hall",
-   "scale": 0.004066848,
-   "sizeMeters": 122.9
+   "scale": 0.001604306,
+   "sizeMeters": 311.7
   },
   {
    "file": "buildings/29120176.glb",
@@ -141,8 +141,8 @@
    "lat": 44.9763973,
    "lon": -93.2331758,
    "name": "Ralph Rapson Hall",
-   "scale": 0.002770138,
-   "sizeMeters": 180.5
+   "scale": 0.001475551,
+   "sizeMeters": 338.9
   },
   {
    "file": "buildings/29120193.glb",
@@ -150,8 +150,8 @@
    "lat": 44.9769,
    "lon": -93.2344361,
    "name": "Pillsbury Hall",
-   "scale": 0.003133229,
-   "sizeMeters": 159.6
+   "scale": 0.001768128,
+   "sizeMeters": 282.8
   },
   {
    "file": "buildings/29124068.glb",
@@ -159,8 +159,8 @@
    "lat": 44.9704925,
    "lon": -93.2446122,
    "name": "Carlson School of Management",
-   "scale": 0.001760712,
-   "sizeMeters": 284.0
+   "scale": 0.001521949,
+   "sizeMeters": 328.5
   },
   {
    "file": "buildings/29124071.glb",
@@ -168,8 +168,8 @@
    "lat": 44.9713867,
    "lon": -93.2446394,
    "name": "Humphrey School of Public Affairs",
-   "scale": 0.002981394,
-   "sizeMeters": 167.7
+   "scale": 0.001600761,
+   "sizeMeters": 312.4
   },
   {
    "file": "buildings/29335936.glb",
@@ -177,8 +177,8 @@
    "lat": 44.9745171,
    "lon": -93.2325628,
    "name": "Kenneth H Keller Hall",
-   "scale": 0.002827407,
-   "sizeMeters": 176.8
+   "scale": 0.001514316,
+   "sizeMeters": 330.2
   },
   {
    "file": "buildings/29335941.glb",
@@ -186,8 +186,8 @@
    "lat": 44.9739518,
    "lon": -93.2330414,
    "name": "Amundson Hall",
-   "scale": 0.002403712,
-   "sizeMeters": 208.0
+   "scale": 0.001575771,
+   "sizeMeters": 317.3
   },
   {
    "file": "buildings/30056874.glb",
@@ -195,8 +195,8 @@
    "lat": 44.9728235,
    "lon": -93.23535,
    "name": "Coffman Memorial Union",
-   "scale": 0.003263977,
-   "sizeMeters": 153.2
+   "scale": 0.00152779,
+   "sizeMeters": 327.3
   },
   {
    "file": "buildings/30875878.glb",
@@ -204,8 +204,8 @@
    "lat": 44.9739074,
    "lon": -93.236235,
    "name": "Kolthoff Hall",
-   "scale": 0.003846845,
-   "sizeMeters": 130.0
+   "scale": 0.002118668,
+   "sizeMeters": 236.0
   },
   {
    "file": "buildings/30875938.glb",
@@ -213,8 +213,8 @@
    "lat": 44.9719774,
    "lon": -93.2423343,
    "name": "Anderson Hall",
-   "scale": 0.003457747,
-   "sizeMeters": 144.6
+   "scale": 0.001732193,
+   "sizeMeters": 288.7
   },
   {
    "file": "buildings/30875983.glb",
@@ -222,8 +222,8 @@
    "lat": 44.9686952,
    "lon": -93.2428368,
    "name": "Barbara Barker Center For Dance",
-   "scale": 0.00433011,
-   "sizeMeters": 115.5
+   "scale": 0.001972672,
+   "sizeMeters": 253.5
   },
   {
    "file": "buildings/32014036.glb",
@@ -231,8 +231,8 @@
    "lat": 44.9787371,
    "lon": -93.2295582,
    "name": "Ridder Arena & Baseline Tennis Facility",
-   "scale": 0.00242933,
-   "sizeMeters": 205.8
+   "scale": 0.001250974,
+   "sizeMeters": 399.7
   },
   {
    "file": "buildings/35091096.glb",
@@ -240,8 +240,8 @@
    "lat": 44.969974,
    "lon": -93.2321817,
    "name": "Irene Claudia Kroll Boathouse",
-   "scale": 0.005286431,
-   "sizeMeters": 94.6
+   "scale": 0.00267979,
+   "sizeMeters": 186.6
   },
   {
    "file": "buildings/35091113.glb",
@@ -249,8 +249,8 @@
    "lat": 44.9730914,
    "lon": -93.2370397,
    "name": "Weisman Art Museum",
-   "scale": 0.00328848,
-   "sizeMeters": 152.0
+   "scale": 0.001669483,
+   "sizeMeters": 299.5
   },
   {
    "file": "buildings/37184291.glb",
@@ -258,8 +258,8 @@
    "lat": 44.9723748,
    "lon": -93.2368507,
    "name": "Comstock Hall",
-   "scale": 0.002605927,
-   "sizeMeters": 191.9
+   "scale": 0.001517154,
+   "sizeMeters": 329.6
   },
   {
    "file": "buildings/37184292.glb",
@@ -267,8 +267,8 @@
    "lat": 44.9729709,
    "lon": -93.2342136,
    "name": "Nils Hasselmo Hall",
-   "scale": 0.002763101,
-   "sizeMeters": 181.0
+   "scale": 0.001448522,
+   "sizeMeters": 345.2
   },
   {
    "file": "buildings/38400986.glb",
@@ -276,8 +276,8 @@
    "lat": 44.9769776,
    "lon": -93.228273,
    "name": "Williams Arena",
-   "scale": 0.00229976,
-   "sizeMeters": 217.4
+   "scale": 0.001323387,
+   "sizeMeters": 377.8
   },
   {
    "file": "buildings/38892389.glb",
@@ -285,8 +285,8 @@
    "lat": 44.9717185,
    "lon": -93.2313677,
    "name": "Diehl Hall",
-   "scale": 0.003048236,
-   "sizeMeters": 164.0
+   "scale": 0.002151035,
+   "sizeMeters": 232.4
   },
   {
    "file": "buildings/38892710.glb",
@@ -294,8 +294,8 @@
    "lat": 44.97197,
    "lon": -93.2294946,
    "name": "Centennial Hall",
-   "scale": 0.003140328,
-   "sizeMeters": 159.2
+   "scale": 0.001444841,
+   "sizeMeters": 346.1
   },
   {
    "file": "buildings/39153154.glb",
@@ -303,8 +303,8 @@
    "lat": 44.9795471,
    "lon": -93.2319529,
    "name": "4th Street Parking Ramp",
-   "scale": 0.002612597,
-   "sizeMeters": 191.4
+   "scale": 0.00165643,
+   "sizeMeters": 301.9
   },
   {
    "file": "buildings/39186095.glb",
@@ -312,8 +312,8 @@
    "lat": 44.9777464,
    "lon": -93.2375418,
    "name": "Burton Hall",
-   "scale": 0.003044311,
-   "sizeMeters": 164.2
+   "scale": 0.001729525,
+   "sizeMeters": 289.1
   },
   {
    "file": "buildings/39186402.glb",
@@ -321,8 +321,8 @@
    "lat": 44.9785518,
    "lon": -93.2396381,
    "name": "Education Sciences Building",
-   "scale": 0.002643659,
-   "sizeMeters": 189.1
+   "scale": 0.001914859,
+   "sizeMeters": 261.1
   },
   {
    "file": "buildings/39186682.glb",
@@ -330,8 +330,8 @@
    "lat": 44.9730708,
    "lon": -93.2435569,
    "name": "Willey Hall",
-   "scale": 0.003840935,
-   "sizeMeters": 130.2
+   "scale": 0.00171014,
+   "sizeMeters": 292.4
   },
   {
    "file": "buildings/39186750.glb",
@@ -339,8 +339,8 @@
    "lat": 44.9731726,
    "lon": -93.2430507,
    "name": "Elmer L. Andersen Library",
-   "scale": 0.003551136,
-   "sizeMeters": 140.8
+   "scale": 0.002243769,
+   "sizeMeters": 222.8
   },
   {
    "file": "buildings/39186994.glb",
@@ -348,8 +348,8 @@
    "lat": 44.9719102,
    "lon": -93.2361917,
    "name": "Mark G Yudof Hall",
-   "scale": 0.002568132,
-   "sizeMeters": 194.7
+   "scale": 0.001889043,
+   "sizeMeters": 264.7
   },
   {
    "file": "buildings/39187076.glb",
@@ -357,8 +357,8 @@
    "lat": 44.974516,
    "lon": -93.2333842,
    "name": "Lind Hall",
-   "scale": 0.002338831,
-   "sizeMeters": 213.8
+   "scale": 0.002042926,
+   "sizeMeters": 244.7
   },
   {
    "file": "buildings/39187644.glb",
@@ -366,8 +366,8 @@
    "lat": 44.9771857,
    "lon": -93.2322536,
    "name": "Armory",
-   "scale": 0.00367653,
-   "sizeMeters": 136.0
+   "scale": 0.001521426,
+   "sizeMeters": 328.6
   },
   {
    "file": "buildings/39187676.glb",
@@ -375,8 +375,8 @@
    "lat": 44.9767878,
    "lon": -93.2310453,
    "name": "Field House",
-   "scale": 0.001952003,
-   "sizeMeters": 256.1
+   "scale": 0.001490089,
+   "sizeMeters": 335.6
   },
   {
    "file": "buildings/39753765.glb",
@@ -384,8 +384,8 @@
    "lat": 44.9823942,
    "lon": -93.2318278,
    "name": "Gibson/Nagurski Football Practice Facility",
-   "scale": 0.002307053,
-   "sizeMeters": 216.7
+   "scale": 0.00123745,
+   "sizeMeters": 404.1
   },
   {
    "file": "buildings/39769844.glb",
@@ -393,8 +393,8 @@
    "lat": 44.9789188,
    "lon": -93.2371039,
    "name": "Peik Hall",
-   "scale": 0.003686195,
-   "sizeMeters": 135.6
+   "scale": 0.002132923,
+   "sizeMeters": 234.4
   },
   {
    "file": "buildings/40760464.glb",
@@ -402,8 +402,8 @@
    "lat": 44.9708509,
    "lon": -93.2294219,
    "name": "Pioneer Hall",
-   "scale": 0.003087109,
-   "sizeMeters": 162.0
+   "scale": 0.001435238,
+   "sizeMeters": 348.4
   },
   {
    "file": "buildings/40760465.glb",
@@ -411,8 +411,8 @@
    "lat": 44.9708656,
    "lon": -93.2279129,
    "name": "Frontier Hall",
-   "scale": 0.003245224,
-   "sizeMeters": 154.1
+   "scale": 0.001472122,
+   "sizeMeters": 339.6
   },
   {
    "file": "buildings/40760466.glb",
@@ -420,8 +420,8 @@
    "lat": 44.9769052,
    "lon": -93.2378413,
    "name": "Elliott Hall",
-   "scale": 0.002830588,
-   "sizeMeters": 176.6
+   "scale": 0.001601708,
+   "sizeMeters": 312.2
   },
   {
    "file": "buildings/40760467.glb",
@@ -429,8 +429,8 @@
    "lat": 44.977244,
    "lon": -93.2356678,
    "name": "Nicholson Hall",
-   "scale": 0.003759245,
-   "sizeMeters": 133.0
+   "scale": 0.001866684,
+   "sizeMeters": 267.9
   },
   {
    "file": "buildings/40760469.glb",
@@ -438,8 +438,8 @@
    "lat": 44.9768233,
    "lon": -93.2370369,
    "name": "Scott Hall",
-   "scale": 0.003156414,
-   "sizeMeters": 158.4
+   "scale": 0.001732322,
+   "sizeMeters": 288.6
   },
   {
    "file": "buildings/40760470.glb",
@@ -447,8 +447,8 @@
    "lat": 44.9778007,
    "lon": -93.2333896,
    "name": "10 Church Street Building",
-   "scale": 0.003081276,
-   "sizeMeters": 162.3
+   "scale": 0.001838542,
+   "sizeMeters": 272.0
   },
   {
    "file": "buildings/41405167.glb",
@@ -456,8 +456,8 @@
    "lat": 44.9758671,
    "lon": -93.2323417,
    "name": "Shepherd Laboratories",
-   "scale": 0.004580996,
-   "sizeMeters": 109.1
+   "scale": 0.002182496,
+   "sizeMeters": 229.1
   },
   {
    "file": "buildings/41424184.glb",
@@ -465,8 +465,8 @@
    "lat": 44.9729711,
    "lon": -93.2314203,
    "name": "Moos Health Sciences Tower",
-   "scale": 0.00331232,
-   "sizeMeters": 151.0
+   "scale": 0.001764031,
+   "sizeMeters": 283.4
   },
   {
    "file": "buildings/41424185.glb",
@@ -474,8 +474,8 @@
    "lat": 44.9723268,
    "lon": -93.2313949,
    "name": "Phillips-Wangensteen Building",
-   "scale": 0.003402638,
-   "sizeMeters": 146.9
+   "scale": 0.001902082,
+   "sizeMeters": 262.9
   },
   {
    "file": "buildings/41424187.glb",
@@ -483,8 +483,8 @@
    "lat": 44.9731274,
    "lon": -93.2333814,
    "name": "Jackson Hall",
-   "scale": 0.002600267,
-   "sizeMeters": 192.3
+   "scale": 0.002006723,
+   "sizeMeters": 249.2
   },
   {
    "file": "buildings/41424549.glb",
@@ -492,8 +492,8 @@
    "lat": 44.982566,
    "lon": -93.1831713,
    "name": "Ben Pomeroy Student/Alumni Learning Center",
-   "scale": 0.005128034,
-   "sizeMeters": 97.5
+   "scale": 0.002199327,
+   "sizeMeters": 227.3
   },
   {
    "file": "buildings/41424550.glb",
@@ -501,8 +501,8 @@
    "lat": 44.9818021,
    "lon": -93.1846906,
    "name": "Boss Laboratory of Meat Science",
-   "scale": 0.002902606,
-   "sizeMeters": 172.3
+   "scale": 0.0015843,
+   "sizeMeters": 315.6
   },
   {
    "file": "buildings/41424551.glb",
@@ -510,8 +510,8 @@
    "lat": 44.9812856,
    "lon": -93.1849432,
    "name": "Food Science and Nutrition",
-   "scale": 0.003049271,
-   "sizeMeters": 164.0
+   "scale": 0.002015787,
+   "sizeMeters": 248.0
   },
   {
    "file": "buildings/41424555.glb",
@@ -519,8 +519,8 @@
    "lat": 44.9849515,
    "lon": -93.1853434,
    "name": "Saint Paul Student Center",
-   "scale": 0.004345566,
-   "sizeMeters": 115.1
+   "scale": 0.00221708,
+   "sizeMeters": 225.5
   },
   {
    "file": "buildings/41424556.glb",
@@ -528,8 +528,8 @@
    "lat": 44.9828994,
    "lon": -93.1852445,
    "name": "Biosystems and Agricultural Engineering Building",
-   "scale": 0.003678689,
-   "sizeMeters": 135.9
+   "scale": 0.001926858,
+   "sizeMeters": 259.5
   },
   {
    "file": "buildings/41424560.glb",
@@ -537,8 +537,8 @@
    "lat": 44.9828918,
    "lon": -93.1846894,
    "name": "Engineering And Fisheries Laboratory",
-   "scale": 0.004458124,
-   "sizeMeters": 112.2
+   "scale": 0.002267786,
+   "sizeMeters": 220.5
   },
   {
    "file": "buildings/41424566.glb",
@@ -546,8 +546,8 @@
    "lat": 44.9848187,
    "lon": -93.1824384,
    "name": "Biological Sciences",
-   "scale": 0.004592665,
-   "sizeMeters": 108.9
+   "scale": 0.001763109,
+   "sizeMeters": 283.6
   },
   {
    "file": "buildings/41424567.glb",
@@ -555,8 +555,8 @@
    "lat": 44.9837508,
    "lon": -93.180566,
    "name": "Continuing Education and Conference Center",
-   "scale": 0.003116074,
-   "sizeMeters": 160.5
+   "scale": 0.001708755,
+   "sizeMeters": 292.6
   },
   {
    "file": "buildings/41424568.glb",
@@ -564,8 +564,8 @@
    "lat": 44.9850022,
    "lon": -93.1812599,
    "name": "Beef Cattle Barn",
-   "scale": 0.003619904,
-   "sizeMeters": 138.1
+   "scale": 0.001918985,
+   "sizeMeters": 260.6
   },
   {
    "file": "buildings/41424569.glb",
@@ -573,8 +573,8 @@
    "lat": 44.9855204,
    "lon": -93.1814478,
    "name": "Agronomy Seed House",
-   "scale": 0.005722667,
-   "sizeMeters": 87.4
+   "scale": 0.002117669,
+   "sizeMeters": 236.1
   },
   {
    "file": "buildings/41424570.glb",
@@ -582,8 +582,8 @@
    "lat": 44.9857717,
    "lon": -93.1813586,
    "name": "Farm Crops Field House",
-   "scale": 0.00586376,
-   "sizeMeters": 85.3
+   "scale": 0.002251461,
+   "sizeMeters": 222.1
   },
   {
    "file": "buildings/41424571.glb",
@@ -591,8 +591,8 @@
    "lat": 44.9840971,
    "lon": -93.1823678,
    "name": "Learning and Environmental Sciences",
-   "scale": 0.003818723,
-   "sizeMeters": 130.9
+   "scale": 0.001696531,
+   "sizeMeters": 294.7
   },
   {
    "file": "buildings/41424572.glb",
@@ -600,8 +600,8 @@
    "lat": 44.9840833,
    "lon": -93.1836263,
    "name": "Magrath Library",
-   "scale": 0.002259084,
-   "sizeMeters": 221.3
+   "scale": 0.001789922,
+   "sizeMeters": 279.3
   },
   {
    "file": "buildings/41424573.glb",
@@ -609,8 +609,8 @@
    "lat": 44.9834218,
    "lon": -93.1828115,
    "name": "Gortner Avenue Parking Ramp",
-   "scale": 0.002223697,
-   "sizeMeters": 224.9
+   "scale": 0.001778223,
+   "sizeMeters": 281.2
   },
   {
    "file": "buildings/41424574.glb",
@@ -618,8 +618,8 @@
    "lat": 44.9838736,
    "lon": -93.18505999999999,
    "name": "Coffey Hall",
-   "scale": 0.003310175,
-   "sizeMeters": 151.0
+   "scale": 0.001551379,
+   "sizeMeters": 322.3
   },
   {
    "file": "buildings/41784584.glb",
@@ -627,8 +627,8 @@
    "lat": 44.9780475,
    "lon": -93.2280047,
    "name": "3M Arena",
-   "scale": 0.002608123,
-   "sizeMeters": 191.7
+   "scale": 0.001280474,
+   "sizeMeters": 390.5
   },
   {
    "file": "buildings/41784585.glb",
@@ -636,8 +636,8 @@
    "lat": 44.9755137,
    "lon": -93.2291547,
    "name": "Freeman Aquatics Center",
-   "scale": 0.002356318,
-   "sizeMeters": 212.2
+   "scale": 0.001741357,
+   "sizeMeters": 287.1
   },
   {
    "file": "buildings/43196932.glb",
@@ -645,8 +645,8 @@
    "lat": 44.9761948,
    "lon": -93.2214345,
    "name": "Thompson Center for Environmental Management",
-   "scale": 0.003197331,
-   "sizeMeters": 156.4
+   "scale": 0.002013041,
+   "sizeMeters": 248.4
   },
   {
    "file": "buildings/43196945.glb",
@@ -654,8 +654,8 @@
    "lat": 44.9741768,
    "lon": -93.219005,
    "name": "MAST Laboratory",
-   "scale": 0.003855001,
-   "sizeMeters": 129.7
+   "scale": 0.001502055,
+   "sizeMeters": 332.9
   },
   {
    "file": "buildings/45415769.glb",
@@ -663,8 +663,8 @@
    "lat": 44.9757952,
    "lon": -93.248134,
    "name": "West Bank Office Building",
-   "scale": 0.002369725,
-   "sizeMeters": 211.0
+   "scale": 0.001424871,
+   "sizeMeters": 350.9
   },
   {
    "file": "buildings/45528479.glb",
@@ -672,8 +672,8 @@
    "lat": 44.9763513,
    "lon": -93.2478118,
    "name": "West Bank Office Building Parking Ramp",
-   "scale": 0.002339728,
-   "sizeMeters": 213.7
+   "scale": 0.001718883,
+   "sizeMeters": 290.9
   },
   {
    "file": "buildings/46145188.glb",
@@ -681,8 +681,8 @@
    "lat": 44.9674383,
    "lon": -93.2369735,
    "name": "East Building",
-   "scale": 0.001828297,
-   "sizeMeters": 273.5
+   "scale": 0.001410201,
+   "sizeMeters": 354.6
   },
   {
    "file": "buildings/46146005.glb",
@@ -690,8 +690,8 @@
    "lat": 44.9871366,
    "lon": -93.1850237,
    "name": "Green Hall",
-   "scale": 0.003747978,
-   "sizeMeters": 133.4
+   "scale": 0.001897918,
+   "sizeMeters": 263.4
   },
   {
    "file": "buildings/46146006.glb",
@@ -699,8 +699,8 @@
    "lat": 44.9874881,
    "lon": -93.183508,
    "name": "Alderman Hall",
-   "scale": 0.003094224,
-   "sizeMeters": 161.6
+   "scale": 0.00180182,
+   "sizeMeters": 277.5
   },
   {
    "file": "buildings/46146012.glb",
@@ -708,8 +708,8 @@
    "lat": 44.9878801,
    "lon": -93.1864099,
    "name": "Saint Paul Gymnasium",
-   "scale": 0.003372842,
-   "sizeMeters": 148.2
+   "scale": 0.001844211,
+   "sizeMeters": 271.1
   },
   {
    "file": "buildings/46146014.glb",
@@ -717,8 +717,8 @@
    "lat": 44.9879659,
    "lon": -93.1851495,
    "name": "Kaufert Laboratory",
-   "scale": 0.003184752,
-   "sizeMeters": 157.0
+   "scale": 0.001794139,
+   "sizeMeters": 278.7
   },
   {
    "file": "buildings/46146016.glb",
@@ -726,8 +726,8 @@
    "lat": 44.9878669,
    "lon": -93.1844196,
    "name": "USDA North Central Forestry Experiment Station",
-   "scale": 0.003053223,
-   "sizeMeters": 163.8
+   "scale": 0.002126895,
+   "sizeMeters": 235.1
   },
   {
    "file": "buildings/46146017.glb",
@@ -735,8 +735,8 @@
    "lat": 44.9878402,
    "lon": -93.1838169,
    "name": "Hodson Hall",
-   "scale": 0.003491616,
-   "sizeMeters": 143.2
+   "scale": 0.001865275,
+   "sizeMeters": 268.1
   },
   {
    "file": "buildings/47566424.glb",
@@ -744,8 +744,8 @@
    "lat": 44.9807725,
    "lon": -93.2496494,
    "name": "Southeast Steam Plant",
-   "scale": 0.003245068,
-   "sizeMeters": 154.1
+   "scale": 0.00203186,
+   "sizeMeters": 246.1
   },
   {
    "file": "buildings/50717607.glb",
@@ -753,8 +753,8 @@
    "lat": 44.9620182,
    "lon": -93.251817,
    "name": "Community-University Health Care Center",
-   "scale": 0.004068825,
-   "sizeMeters": 122.9
+   "scale": 0.002036784,
+   "sizeMeters": 245.5
   },
   {
    "file": "buildings/51318520.glb",
@@ -762,8 +762,8 @@
    "lat": 44.9782756,
    "lon": -93.2344506,
    "name": "Folwell Hall",
-   "scale": 0.002541778,
-   "sizeMeters": 196.7
+   "scale": 0.001790685,
+   "sizeMeters": 279.2
   },
   {
    "file": "buildings/51318542.glb",
@@ -771,8 +771,8 @@
    "lat": 44.9779572,
    "lon": -93.2352871,
    "name": "Jones Hall",
-   "scale": 0.003023334,
-   "sizeMeters": 165.4
+   "scale": 0.002212561,
+   "sizeMeters": 226.0
   },
   {
    "file": "buildings/51318548.glb",
@@ -780,8 +780,8 @@
    "lat": 44.9776857,
    "lon": -93.2346767,
    "name": "Williamson Hall",
-   "scale": 0.002531931,
-   "sizeMeters": 197.5
+   "scale": 0.001795898,
+   "sizeMeters": 278.4
   },
   {
    "file": "buildings/51961358.glb",
@@ -789,8 +789,8 @@
    "lat": 44.9821173,
    "lon": -93.1830539,
    "name": "Veterinary Medical Center North",
-   "scale": 0.001956688,
-   "sizeMeters": 255.5
+   "scale": 0.001565598,
+   "sizeMeters": 319.4
   },
   {
    "file": "buildings/51961360.glb",
@@ -798,8 +798,8 @@
    "lat": 44.9816134,
    "lon": -93.1833099,
    "name": "Veterinary Medical Center South",
-   "scale": 0.002432861,
-   "sizeMeters": 205.5
+   "scale": 0.001487474,
+   "sizeMeters": 336.1
   },
   {
    "file": "buildings/51961361.glb",
@@ -807,8 +807,8 @@
    "lat": 44.9813815,
    "lon": -93.1822713,
    "name": "Veterinary Diagnostic Laboratory",
-   "scale": 0.003295629,
-   "sizeMeters": 151.7
+   "scale": 0.001626283,
+   "sizeMeters": 307.4
   },
   {
    "file": "buildings/51961362.glb",
@@ -816,8 +816,8 @@
    "lat": 44.9810944,
    "lon": -93.1834309,
    "name": "Veterinary Science",
-   "scale": 0.002720848,
-   "sizeMeters": 183.8
+   "scale": 0.001587578,
+   "sizeMeters": 314.9
   },
   {
    "file": "buildings/51961363.glb",
@@ -825,8 +825,8 @@
    "lat": 44.9835386,
    "lon": -93.1843907,
    "name": "Ruttan Hall",
-   "scale": 0.002305232,
-   "sizeMeters": 216.9
+   "scale": 0.00211428,
+   "sizeMeters": 236.5
   },
   {
    "file": "buildings/51961366.glb",
@@ -834,8 +834,8 @@
    "lat": 44.9854271,
    "lon": -93.186292,
    "name": "Bailey Hall",
-   "scale": 0.002468872,
-   "sizeMeters": 202.5
+   "scale": 0.001986,
+   "sizeMeters": 251.8
   },
   {
    "file": "buildings/51961367.glb",
@@ -843,8 +843,8 @@
    "lat": 44.9853212,
    "lon": -93.1855054,
    "name": "Dining Center",
-   "scale": 0.003786845,
-   "sizeMeters": 132.0
+   "scale": 0.002457186,
+   "sizeMeters": 203.5
   },
   {
    "file": "buildings/51961369.glb",
@@ -861,8 +861,8 @@
    "lat": 44.9858488,
    "lon": -93.1824132,
    "name": "Gortner Laboratory",
-   "scale": 0.003213548,
-   "sizeMeters": 155.6
+   "scale": 0.001868143,
+   "sizeMeters": 267.6
   },
   {
    "file": "buildings/51961372.glb",
@@ -870,8 +870,8 @@
    "lat": 44.9868799,
    "lon": -93.186736,
    "name": "Saint Paul Chiller Plant",
-   "scale": 0.004610579,
-   "sizeMeters": 108.4
+   "scale": 0.002494434,
+   "sizeMeters": 200.4
   },
   {
    "file": "buildings/51964067.glb",
@@ -879,8 +879,8 @@
    "lat": 44.9878945,
    "lon": -93.1811974,
    "name": "Plant Growth Facilities - West",
-   "scale": 0.001689897,
-   "sizeMeters": 295.9
+   "scale": 0.00114095,
+   "sizeMeters": 438.2
   },
   {
    "file": "buildings/51964079.glb",
@@ -888,8 +888,8 @@
    "lat": 44.9873796,
    "lon": -93.1801132,
    "name": "Agronomy and Plant Genetics Greenhouse",
-   "scale": 0.003123923,
-   "sizeMeters": 160.1
+   "scale": 0.001459346,
+   "sizeMeters": 342.6
   },
   {
    "file": "buildings/51964101.glb",
@@ -897,8 +897,8 @@
    "lat": 44.983462,
    "lon": -93.1809569,
    "name": "Peters Hall",
-   "scale": 0.003311198,
-   "sizeMeters": 151.0
+   "scale": 0.00218239,
+   "sizeMeters": 229.1
   },
   {
    "file": "buildings/51964107.glb",
@@ -906,8 +906,8 @@
    "lat": 44.9822067,
    "lon": -93.1807581,
    "name": "Large Animal Holding",
-   "scale": 0.00332168,
-   "sizeMeters": 150.5
+   "scale": 0.002261002,
+   "sizeMeters": 221.1
   },
   {
    "file": "buildings/51964112.glb",
@@ -915,8 +915,8 @@
    "lat": 44.9827181,
    "lon": -93.1812782,
    "name": "Gabbert Raptor Center",
-   "scale": 0.003308395,
-   "sizeMeters": 151.1
+   "scale": 0.002206404,
+   "sizeMeters": 226.6
   },
   {
    "file": "buildings/51964115.glb",
@@ -924,8 +924,8 @@
    "lat": 44.9800123,
    "lon": -93.1818487,
    "name": "Facilities Management Building",
-   "scale": 0.003531806,
-   "sizeMeters": 141.6
+   "scale": 0.00221223,
+   "sizeMeters": 226.0
   },
   {
    "file": "buildings/51964117.glb",
@@ -933,8 +933,8 @@
    "lat": 44.9801511,
    "lon": -93.1824481,
    "name": "Saint Paul Heating Plant",
-   "scale": 0.003508204,
-   "sizeMeters": 142.5
+   "scale": 0.002240411,
+   "sizeMeters": 223.2
   },
   {
    "file": "buildings/51964120.glb",
@@ -942,8 +942,8 @@
    "lat": 44.9793258,
    "lon": -93.1835045,
    "name": "Commonwealth Terrace Community Center",
-   "scale": 0.003889147,
-   "sizeMeters": 128.6
+   "scale": 0.00209951,
+   "sizeMeters": 238.2
   },
   {
    "file": "buildings/56157615.glb",
@@ -951,8 +951,8 @@
    "lat": 44.9753648,
    "lon": -93.2521051,
    "name": "Minnesota Tech Center",
-   "scale": 0.003409166,
-   "sizeMeters": 146.7
+   "scale": 0.001470873,
+   "sizeMeters": 339.9
   },
   {
    "file": "buildings/56157623.glb",
@@ -960,8 +960,8 @@
    "lat": 44.9751632,
    "lon": -93.2506,
    "name": "1200 Washington Avenue",
-   "scale": 0.002022069,
-   "sizeMeters": 247.3
+   "scale": 0.00142445,
+   "sizeMeters": 351.0
   },
   {
    "file": "buildings/62006958.glb",
@@ -969,8 +969,8 @@
    "lat": 44.9801815,
    "lon": -93.2390765,
    "name": "Roy Wilkins Hall",
-   "scale": 0.003390381,
-   "sizeMeters": 147.5
+   "scale": 0.00168897,
+   "sizeMeters": 296.0
   },
   {
    "file": "buildings/62006965.glb",
@@ -978,8 +978,8 @@
    "lat": 44.9776656,
    "lon": -93.2366746,
    "name": "Eddy Hall",
-   "scale": 0.005175514,
-   "sizeMeters": 96.6
+   "scale": 0.001844363,
+   "sizeMeters": 271.1
   },
   {
    "file": "buildings/62155531.glb",
@@ -987,8 +987,8 @@
    "lat": 44.9812016,
    "lon": -93.232357,
    "name": "Bierman Field Athletic Building",
-   "scale": 0.001940122,
-   "sizeMeters": 257.7
+   "scale": 0.001184144,
+   "sizeMeters": 422.2
   },
   {
    "file": "buildings/66209574.glb",
@@ -996,8 +996,8 @@
    "lat": 44.9792696,
    "lon": -93.235315,
    "name": "1425 University Avenue SE",
-   "scale": 0.004614317,
-   "sizeMeters": 108.4
+   "scale": 0.002408767,
+   "sizeMeters": 207.6
   },
   {
    "file": "buildings/66209601.glb",
@@ -1005,8 +1005,8 @@
    "lat": 44.9785495,
    "lon": -93.232228,
    "name": "Keeler Apartments",
-   "scale": 0.003578121,
-   "sizeMeters": 139.7
+   "scale": 0.001612948,
+   "sizeMeters": 310.0
   },
   {
    "file": "buildings/77458512.glb",
@@ -1014,8 +1014,8 @@
    "lat": 44.9711625,
    "lon": -93.2334757,
    "name": "Variety Club Research Center",
-   "scale": 0.002593168,
-   "sizeMeters": 192.8
+   "scale": 0.001582823,
+   "sizeMeters": 315.9
   },
   {
    "file": "buildings/77458514.glb",
@@ -1023,8 +1023,8 @@
    "lat": 44.97318,
    "lon": -93.232594,
    "name": "Molecular & Cellular Biology",
-   "scale": 0.002875358,
-   "sizeMeters": 173.9
+   "scale": 0.001892253,
+   "sizeMeters": 264.2
   },
   {
    "file": "buildings/77458520.glb",
@@ -1032,8 +1032,8 @@
    "lat": 44.9720009,
    "lon": -93.2329085,
    "name": "Mayo Memorial Building",
-   "scale": 0.002104374,
-   "sizeMeters": 237.6
+   "scale": 0.001313122,
+   "sizeMeters": 380.8
   },
   {
    "file": "buildings/77458524.glb",
@@ -1041,8 +1041,8 @@
    "lat": 44.9715611,
    "lon": -93.2340955,
    "name": "Children's Rehabilitation Center",
-   "scale": 0.002325689,
-   "sizeMeters": 215.0
+   "scale": 0.001590365,
+   "sizeMeters": 314.4
   },
   {
    "file": "buildings/77712291.glb",
@@ -1050,8 +1050,8 @@
    "lat": 44.9853519,
    "lon": -93.1833975,
    "name": "McNeal Hall",
-   "scale": 0.002304094,
-   "sizeMeters": 217.0
+   "scale": 0.001323231,
+   "sizeMeters": 377.9
   },
   {
    "file": "buildings/77964158.glb",
@@ -1059,8 +1059,8 @@
    "lat": 44.9757953,
    "lon": -93.2298498,
    "name": "University Recreation and Wellness Center",
-   "scale": 0.002373329,
-   "sizeMeters": 210.7
+   "scale": 0.001232241,
+   "sizeMeters": 405.8
   },
   {
    "file": "buildings/81140444.glb",
@@ -1068,8 +1068,8 @@
    "lat": 44.9749353,
    "lon": -93.224009,
    "name": "University Office Plaza",
-   "scale": 0.003319165,
-   "sizeMeters": 150.6
+   "scale": 0.001845272,
+   "sizeMeters": 271.0
   },
   {
    "file": "buildings/81140447.glb",
@@ -1077,8 +1077,8 @@
    "lat": 44.9743605,
    "lon": -93.2251778,
    "name": "Information Technology",
-   "scale": 0.003497295,
-   "sizeMeters": 143.0
+   "scale": 0.001820039,
+   "sizeMeters": 274.7
   },
   {
    "file": "buildings/86133533.glb",
@@ -1086,8 +1086,8 @@
    "lat": 44.9752213,
    "lon": -93.2279146,
    "name": "McNamara Alumni Center",
-   "scale": 0.002034873,
-   "sizeMeters": 245.7
+   "scale": 0.001485321,
+   "sizeMeters": 336.6
   },
   {
    "file": "buildings/86133535.glb",
@@ -1095,8 +1095,8 @@
    "lat": 44.9762203,
    "lon": -93.2314223,
    "name": "Civil Engineering Building",
-   "scale": 0.004213198,
-   "sizeMeters": 118.7
+   "scale": 0.001839754,
+   "sizeMeters": 271.8
   },
   {
    "file": "buildings/87651912.glb",
@@ -1104,8 +1104,8 @@
    "lat": 44.9902427,
    "lon": -93.2116766,
    "name": "University Stores North",
-   "scale": 0.003031031,
-   "sizeMeters": 165.0
+   "scale": 0.001805369,
+   "sizeMeters": 277.0
   },
   {
    "file": "buildings/87651929.glb",
@@ -1113,8 +1113,8 @@
    "lat": 44.986876,
    "lon": -93.2143222,
    "name": "Fleet Services Facility",
-   "scale": 0.003612656,
-   "sizeMeters": 138.4
+   "scale": 0.002082615,
+   "sizeMeters": 240.1
   },
   {
    "file": "buildings/87651940.glb",
@@ -1122,8 +1122,8 @@
    "lat": 44.9855606,
    "lon": -93.2120897,
    "name": "Food Operations Building",
-   "scale": 0.003035486,
-   "sizeMeters": 164.7
+   "scale": 0.00174799,
+   "sizeMeters": 286.0
   },
   {
    "file": "buildings/87651954.glb",
@@ -1131,8 +1131,8 @@
    "lat": 44.9856951,
    "lon": -93.2133099,
    "name": "University Stores South",
-   "scale": 0.002531275,
-   "sizeMeters": 197.5
+   "scale": 0.00201257,
+   "sizeMeters": 248.4
   },
   {
    "file": "buildings/87651964.glb",
@@ -1140,8 +1140,8 @@
    "lat": 44.9873114,
    "lon": -93.2133556,
    "name": "Printer Services Building",
-   "scale": 0.002449715,
-   "sizeMeters": 204.1
+   "scale": 0.001483593,
+   "sizeMeters": 337.0
   },
   {
    "file": "buildings/87651970.glb",
@@ -1149,8 +1149,8 @@
    "lat": 44.9861346,
    "lon": -93.2141339,
    "name": "Reuse Program and AHC Warehouse",
-   "scale": 0.002496172,
-   "sizeMeters": 200.3
+   "scale": 0.002026522,
+   "sizeMeters": 246.7
   },
   {
    "file": "buildings/88040175.glb",
@@ -1158,8 +1158,8 @@
    "lat": 44.9804654,
    "lon": -93.2403463,
    "name": "Sanford Hall",
-   "scale": 0.002839841,
-   "sizeMeters": 176.1
+   "scale": 0.001652325,
+   "sizeMeters": 302.6
   },
   {
    "file": "buildings/88040354.glb",
@@ -1167,8 +1167,8 @@
    "lat": 44.9772864,
    "lon": -93.2339141,
    "name": "Nolte Center",
-   "scale": 0.002541491,
-   "sizeMeters": 196.7
+   "scale": 0.001618061,
+   "sizeMeters": 309.0
   },
   {
    "file": "buildings/93549092.glb",
@@ -1176,8 +1176,8 @@
    "lat": 44.9875574,
    "lon": -93.18528,
    "name": "Skok Hall",
-   "scale": 0.003009028,
-   "sizeMeters": 166.2
+   "scale": 0.002241281,
+   "sizeMeters": 223.1
   },
   {
    "file": "buildings/114548453.glb",
@@ -1185,8 +1185,8 @@
    "lat": 44.982366,
    "lon": -93.254818,
    "name": "Saint Anthony Falls Laboratory",
-   "scale": 0.004277328,
-   "sizeMeters": 116.9
+   "scale": 0.002393543,
+   "sizeMeters": 208.9
   },
   {
    "file": "buildings/119265369.glb",
@@ -1194,8 +1194,8 @@
    "lat": 44.9886767,
    "lon": -93.210555,
    "name": "Como Recycling Facility",
-   "scale": 0.00342287,
-   "sizeMeters": 146.1
+   "scale": 0.001220086,
+   "sizeMeters": 409.8
   },
   {
    "file": "buildings/119265394.glb",
@@ -1203,8 +1203,8 @@
    "lat": 44.9851913,
    "lon": -93.2102683,
    "name": "Landcare Storage",
-   "scale": 0.004681987,
-   "sizeMeters": 106.8
+   "scale": 0.00232881,
+   "sizeMeters": 214.7
   },
   {
    "file": "buildings/120551772.glb",
@@ -1212,8 +1212,8 @@
    "lat": 44.9860233,
    "lon": -93.1759621,
    "name": "Sheep Research",
-   "scale": 0.00299863,
-   "sizeMeters": 166.7
+   "scale": 0.002179806,
+   "sizeMeters": 229.4
   },
   {
    "file": "buildings/120551775.glb",
@@ -1221,8 +1221,8 @@
    "lat": 44.9873599,
    "lon": -93.1763663,
    "name": "Louise and Doug Leatherdale Equine Center",
-   "scale": 0.002754235,
-   "sizeMeters": 181.5
+   "scale": 0.001827895,
+   "sizeMeters": 273.5
   },
   {
    "file": "buildings/120555367.glb",
@@ -1230,8 +1230,8 @@
    "lat": 44.9854362,
    "lon": -93.178622,
    "name": "Research Animal Resources",
-   "scale": 0.006050037,
-   "sizeMeters": 82.6
+   "scale": 0.002708053,
+   "sizeMeters": 184.6
   },
   {
    "file": "buildings/125226317.glb",
@@ -1239,8 +1239,8 @@
    "lat": 44.9749389,
    "lon": -93.2258973,
    "name": "East Gateway District Steam Distribution",
-   "scale": 0.006716987,
-   "sizeMeters": 74.4
+   "scale": 0.002621594,
+   "sizeMeters": 190.7
   },
   {
    "file": "buildings/125240656.glb",
@@ -1248,8 +1248,8 @@
    "lat": 44.9791271,
    "lon": -93.2253541,
    "name": "Lions Research Building/McGuire Translational Research Facility",
-   "scale": 0.003584689,
-   "sizeMeters": 139.5
+   "scale": 0.001377323,
+   "sizeMeters": 363.0
   },
   {
    "file": "buildings/126010801.glb",
@@ -1257,8 +1257,8 @@
    "lat": 44.9797906,
    "lon": -93.2331976,
    "name": "4th Street Switch Station",
-   "scale": 0.004329975,
-   "sizeMeters": 115.5
+   "scale": 0.001612486,
+   "sizeMeters": 310.1
   },
   {
    "file": "buildings/128667336.glb",
@@ -1266,8 +1266,8 @@
    "lat": 44.9783028,
    "lon": -93.2226946,
    "name": "Wallin Medical Biosciences Building",
-   "scale": 0.001762126,
-   "sizeMeters": 283.7
+   "scale": 0.001533582,
+   "sizeMeters": 326.0
   },
   {
    "file": "buildings/139466222.glb",
@@ -1275,8 +1275,8 @@
    "lat": 44.9739003,
    "lon": -93.2309399,
    "name": "Transportation and Safety Building",
-   "scale": 0.003068855,
-   "sizeMeters": 162.9
+   "scale": 0.001868376,
+   "sizeMeters": 267.6
   },
   {
    "file": "buildings/142440517.glb",
@@ -1284,8 +1284,8 @@
    "lat": 44.9662724,
    "lon": -93.235658,
    "name": "Riverside Park Plaza",
-   "scale": 0.003605766,
-   "sizeMeters": 138.7
+   "scale": 0.002169844,
+   "sizeMeters": 230.4
   },
   {
    "file": "buildings/142440518.glb",
@@ -1293,8 +1293,8 @@
    "lat": 44.9672712,
    "lon": -93.2381858,
    "name": "Riverside Professional Builiding",
-   "scale": 0.003105993,
-   "sizeMeters": 161.0
+   "scale": 0.001699488,
+   "sizeMeters": 294.2
   },
   {
    "file": "buildings/142440524.glb",
@@ -1302,8 +1302,8 @@
    "lat": 44.9680645,
    "lon": -93.2384162,
    "name": "West Building",
-   "scale": 0.00219112,
-   "sizeMeters": 228.2
+   "scale": 0.00157301,
+   "sizeMeters": 317.9
   },
   {
    "file": "buildings/153915800.glb",
@@ -1311,8 +1311,8 @@
    "lat": 44.9753302,
    "lon": -93.2315403,
    "name": "Physics and Nanotechnology Building",
-   "scale": 0.002850934,
-   "sizeMeters": 175.4
+   "scale": 0.001899749,
+   "sizeMeters": 263.2
   },
   {
    "file": "buildings/153929661.glb",
@@ -1320,8 +1320,8 @@
    "lat": 44.9768179,
    "lon": -93.2292956,
    "name": "1901 University Avenue SE",
-   "scale": 0.005397382,
-   "sizeMeters": 92.6
+   "scale": 0.001570021,
+   "sizeMeters": 318.5
   },
   {
    "file": "buildings/153930013.glb",
@@ -1329,8 +1329,8 @@
    "lat": 44.9706054,
    "lon": -93.2412729,
    "name": "Ted Mann Concert Hall",
-   "scale": 0.0027074,
-   "sizeMeters": 184.7
+   "scale": 0.001890872,
+   "sizeMeters": 264.4
   },
   {
    "file": "buildings/153930019.glb",
@@ -1338,8 +1338,8 @@
    "lat": 44.9696737,
    "lon": -93.2433207,
    "name": "21st Avenue Ramp",
-   "scale": 0.003317247,
-   "sizeMeters": 150.7
+   "scale": 0.001457659,
+   "sizeMeters": 343.0
   },
   {
    "file": "buildings/157631996.glb",
@@ -1347,8 +1347,8 @@
    "lat": 44.9794581,
    "lon": -93.2405225,
    "name": "Coal Unloading Facility",
-   "scale": 0.003608271,
-   "sizeMeters": 138.6
+   "scale": 0.002295368,
+   "sizeMeters": 217.8
   },
   {
    "file": "buildings/157631997.glb",
@@ -1356,8 +1356,8 @@
    "lat": 44.9791185,
    "lon": -93.2402566,
    "name": "Coal Storage Building",
-   "scale": 0.003515636,
-   "sizeMeters": 142.2
+   "scale": 0.001982867,
+   "sizeMeters": 252.2
   },
   {
    "file": "buildings/157966074.glb",
@@ -1365,8 +1365,8 @@
    "lat": 44.9779615,
    "lon": -93.2215982,
    "name": "Cancer and Cardiovascular Research Building",
-   "scale": 0.002806884,
-   "sizeMeters": 178.1
+   "scale": 0.001713563,
+   "sizeMeters": 291.8
   },
   {
    "file": "buildings/158520301.glb",
@@ -1374,8 +1374,8 @@
    "lat": 44.9850034,
    "lon": -93.2297091,
    "name": "Child Development Center",
-   "scale": 0.004020387,
-   "sizeMeters": 124.4
+   "scale": 0.00239219,
+   "sizeMeters": 209.0
   },
   {
    "file": "buildings/159118106.glb",
@@ -1383,8 +1383,8 @@
    "lat": 44.980917,
    "lon": -93.2297032,
    "name": "Bierman Field Clubhouse",
-   "scale": 0.005822711,
-   "sizeMeters": 85.9
+   "scale": 0.002008265,
+   "sizeMeters": 249.0
   },
   {
    "file": "buildings/160476647.glb",
@@ -1392,8 +1392,8 @@
    "lat": 44.9821645,
    "lon": -93.1850577,
    "name": "Haecker Hall",
-   "scale": 0.003856092,
-   "sizeMeters": 129.7
+   "scale": 0.001910009,
+   "sizeMeters": 261.8
   },
   {
    "file": "buildings/165265498.glb",
@@ -1401,8 +1401,8 @@
    "lat": 44.9680378,
    "lon": -93.2411478,
    "name": "West Bank Student Housing",
-   "scale": 0.005231955,
-   "sizeMeters": 95.6
+   "scale": 0.001984525,
+   "sizeMeters": 251.9
   },
   {
    "file": "buildings/166499559.glb",
@@ -1410,8 +1410,8 @@
    "lat": 44.9795682,
    "lon": -93.2351519,
    "name": "Donhowe Building",
-   "scale": 0.003298264,
-   "sizeMeters": 151.6
+   "scale": 0.002092024,
+   "sizeMeters": 239.0
   },
   {
    "file": "buildings/166507364.glb",
@@ -1419,8 +1419,8 @@
    "lat": 44.9854938,
    "lon": -93.1779837,
    "name": "Agriculture and Landscape Building",
-   "scale": 0.005210107,
-   "sizeMeters": 96.0
+   "scale": 0.002135751,
+   "sizeMeters": 234.1
   },
   {
    "file": "buildings/166507367.glb",
@@ -1428,8 +1428,8 @@
    "lat": 44.9890537,
    "lon": -93.1860681,
    "name": "Botany Field House",
-   "scale": 0.006823717,
-   "sizeMeters": 73.3
+   "scale": 0.003025282,
+   "sizeMeters": 165.3
   },
   {
    "file": "buildings/166507372.glb",
@@ -1437,8 +1437,8 @@
    "lat": 44.9859606,
    "lon": -93.1767232,
    "name": "Dairy Cattle Teaching and Research",
-   "scale": 0.002347513,
-   "sizeMeters": 213.0
+   "scale": 0.001915221,
+   "sizeMeters": 261.1
   },
   {
    "file": "buildings/166523865.glb",
@@ -1446,8 +1446,8 @@
    "lat": 44.9816532,
    "lon": -93.1800155,
    "name": "Animal Arena",
-   "scale": 0.005445506,
-   "sizeMeters": 91.8
+   "scale": 0.002676282,
+   "sizeMeters": 186.8
   },
   {
    "file": "buildings/166523866.glb",
@@ -1455,8 +1455,8 @@
    "lat": 44.982279,
    "lon": -93.1841058,
    "name": "Animal Science & Veterinary Medicine",
-   "scale": 0.002660098,
-   "sizeMeters": 188.0
+   "scale": 0.001686699,
+   "sizeMeters": 296.4
   },
   {
    "file": "buildings/166523867.glb",
@@ -1464,8 +1464,8 @@
    "lat": 44.9849663,
    "lon": -93.1771312,
    "name": "Animal Waste Treatment Center",
-   "scale": 0.003999118,
-   "sizeMeters": 125.0
+   "scale": 0.002045438,
+   "sizeMeters": 244.4
   },
   {
    "file": "buildings/166523868.glb",
@@ -1473,8 +1473,8 @@
    "lat": 44.9866454,
    "lon": -93.1831106,
    "name": "Borlaug Hall",
-   "scale": 0.002880338,
-   "sizeMeters": 173.6
+   "scale": 0.002001594,
+   "sizeMeters": 249.8
   },
   {
    "file": "buildings/166523871.glb",
@@ -1482,8 +1482,8 @@
    "lat": 44.9866854,
    "lon": -93.182262,
    "name": "Christensen Laboratory",
-   "scale": 0.00469231,
-   "sizeMeters": 106.6
+   "scale": 0.001984876,
+   "sizeMeters": 251.9
   },
   {
    "file": "buildings/166523873.glb",
@@ -1491,8 +1491,8 @@
    "lat": 44.9864272,
    "lon": -93.1825205,
    "name": "Hayes Hall",
-   "scale": 0.003222972,
-   "sizeMeters": 155.1
+   "scale": 0.00253454,
+   "sizeMeters": 197.3
   },
   {
    "file": "buildings/166523875.glb",
@@ -1500,8 +1500,8 @@
    "lat": 44.9869525,
    "lon": -93.1800289,
    "name": "Plant Growth Facility/MDA East",
-   "scale": 0.002471158,
-   "sizeMeters": 202.3
+   "scale": 0.001142313,
+   "sizeMeters": 437.7
   },
   {
    "file": "buildings/166523876.glb",
@@ -1509,8 +1509,8 @@
    "lat": 44.9870963,
    "lon": -93.1833347,
    "name": "Soil Science",
-   "scale": 0.002628036,
-   "sizeMeters": 190.3
+   "scale": 0.002009384,
+   "sizeMeters": 248.8
   },
   {
    "file": "buildings/166523877.glb",
@@ -1518,8 +1518,8 @@
    "lat": 44.9867953,
    "lon": -93.1826804,
    "name": "Stakman Hall",
-   "scale": 0.00384744,
-   "sizeMeters": 130.0
+   "scale": 0.002310125,
+   "sizeMeters": 216.4
   },
   {
    "file": "buildings/166523878.glb",
@@ -1527,8 +1527,8 @@
    "lat": 44.9849672,
    "lon": -93.178145,
    "name": "Swine Research Facility",
-   "scale": 0.005005718,
-   "sizeMeters": 99.9
+   "scale": 0.002225471,
+   "sizeMeters": 224.7
   },
   {
    "file": "buildings/166523879.glb",
@@ -1536,8 +1536,8 @@
    "lat": 44.9878612,
    "lon": -93.1800705,
    "name": "USDA Cereal Disease Lab",
-   "scale": 0.003161969,
-   "sizeMeters": 158.1
+   "scale": 0.001952741,
+   "sizeMeters": 256.1
   },
   {
    "file": "buildings/171309391.glb",
@@ -1545,8 +1545,8 @@
    "lat": 44.9620711,
    "lon": -93.2512803,
    "name": "CUHCC Trailers",
-   "scale": 0.005551729,
-   "sizeMeters": 90.1
+   "scale": 0.002746638,
+   "sizeMeters": 182.0
   },
   {
    "file": "buildings/172089954.glb",
@@ -1554,8 +1554,8 @@
    "lat": 44.9753022,
    "lon": -93.232315,
    "name": "Akerman Hall",
-   "scale": 0.002307834,
-   "sizeMeters": 216.7
+   "scale": 0.001945753,
+   "sizeMeters": 257.0
   },
   {
    "file": "buildings/174142465.glb",
@@ -1563,8 +1563,8 @@
    "lat": 44.9760114,
    "lon": -93.2303881,
    "name": "Cooke Hall",
-   "scale": 0.002840255,
-   "sizeMeters": 176.0
+   "scale": 0.001692404,
+   "sizeMeters": 295.4
   },
   {
    "file": "buildings/174150700.glb",
@@ -1572,8 +1572,8 @@
    "lat": 44.9710731,
    "lon": -93.2313715,
    "name": "University of Minnesota Medical Center East Bank Hospital",
-   "scale": 0.002265341,
-   "sizeMeters": 220.7
+   "scale": 0.001353063,
+   "sizeMeters": 369.5
   },
   {
    "file": "buildings/174150701.glb",
@@ -1581,8 +1581,8 @@
    "lat": 44.9711211,
    "lon": -93.2325122,
    "name": "Dwan Variety Club Cardiovascular Research Center",
-   "scale": 0.004611053,
-   "sizeMeters": 108.4
+   "scale": 0.001537948,
+   "sizeMeters": 325.1
   },
   {
    "file": "buildings/174392151.glb",
@@ -1590,8 +1590,8 @@
    "lat": 44.9745113,
    "lon": -93.2346113,
    "name": "Vincent Hall",
-   "scale": 0.004076621,
-   "sizeMeters": 122.7
+   "scale": 0.002053011,
+   "sizeMeters": 243.5
   },
   {
    "file": "buildings/177770020.glb",
@@ -1599,8 +1599,8 @@
    "lat": 44.9885081,
    "lon": -93.1799745,
    "name": "Greenhouse Annex",
-   "scale": 0.004426574,
-   "sizeMeters": 113.0
+   "scale": 0.001371348,
+   "sizeMeters": 364.6
   },
   {
    "file": "buildings/177770026.glb",
@@ -1608,8 +1608,8 @@
    "lat": 44.9862535,
    "lon": -93.1811415,
    "name": "Cargill Building - Microbial & Plant Genomics",
-   "scale": 0.003486043,
-   "sizeMeters": 143.4
+   "scale": 0.001940573,
+   "sizeMeters": 257.7
   },
   {
    "file": "buildings/177770058.glb",
@@ -1617,8 +1617,8 @@
    "lat": 44.9863142,
    "lon": -93.1792005,
    "name": "Farm and Grounds Maintenance Building",
-   "scale": 0.00479465,
-   "sizeMeters": 104.3
+   "scale": 0.002286953,
+   "sizeMeters": 218.6
   },
   {
    "file": "buildings/177770087.glb",
@@ -1626,8 +1626,8 @@
    "lat": 44.9824794,
    "lon": -93.180688,
    "name": "Large Animal Shelter",
-   "scale": 0.003768609,
-   "sizeMeters": 132.7
+   "scale": 0.002004989,
+   "sizeMeters": 249.4
   },
   {
    "file": "buildings/177770096.glb",
@@ -1635,8 +1635,8 @@
    "lat": 44.9828112,
    "lon": -93.1802787,
    "name": "Molecular and Cellular Therapeutics",
-   "scale": 0.004076615,
-   "sizeMeters": 122.7
+   "scale": 0.002428404,
+   "sizeMeters": 205.9
   },
   {
    "file": "buildings/177770130.glb",
@@ -1644,8 +1644,8 @@
    "lat": 44.986333,
    "lon": -93.180537,
    "name": "Crops Research Building",
-   "scale": 0.003527095,
-   "sizeMeters": 141.8
+   "scale": 0.002194152,
+   "sizeMeters": 227.9
   },
   {
    "file": "buildings/177770138.glb",
@@ -1653,8 +1653,8 @@
    "lat": 44.986314900000004,
    "lon": -93.179974,
    "name": "Crop Service Building",
-   "scale": 0.00457663,
-   "sizeMeters": 109.3
+   "scale": 0.002170083,
+   "sizeMeters": 230.4
   },
   {
    "file": "buildings/177770141.glb",
@@ -1662,8 +1662,8 @@
    "lat": 44.9858354,
    "lon": -93.1809949,
    "name": "Seed Storage North",
-   "scale": 0.004154441,
-   "sizeMeters": 120.4
+   "scale": 0.002430154,
+   "sizeMeters": 205.7
   },
   {
    "file": "buildings/177770147.glb",
@@ -1671,8 +1671,8 @@
    "lat": 44.9857631,
    "lon": -93.1805178,
    "name": "Minnesota Crop Improvement Center",
-   "scale": 0.004752078,
-   "sizeMeters": 105.2
+   "scale": 0.002403841,
+   "sizeMeters": 208.0
   },
   {
    "file": "buildings/177770153.glb",
@@ -1680,8 +1680,8 @@
    "lat": 44.9834561,
    "lon": -93.1798046,
    "name": "Fitch Avenue Utility Building",
-   "scale": 0.004972271,
-   "sizeMeters": 100.6
+   "scale": 0.001989977,
+   "sizeMeters": 251.3
   },
   {
    "file": "buildings/177774439.glb",
@@ -1689,8 +1689,8 @@
    "lat": 44.9863483,
    "lon": -93.177673,
    "name": "Poultry Teaching and Research Facility",
-   "scale": 0.003822293,
-   "sizeMeters": 130.8
+   "scale": 0.002210313,
+   "sizeMeters": 226.2
   },
   {
    "file": "buildings/201054105.glb",
@@ -1698,8 +1698,8 @@
    "lat": 44.992108,
    "lon": -93.1920547,
    "name": "Driving Range Building",
-   "scale": 0.006568657,
-   "sizeMeters": 76.1
+   "scale": 0.002974083,
+   "sizeMeters": 168.1
   },
   {
    "file": "buildings/201054106.glb",
@@ -1707,8 +1707,8 @@
    "lat": 44.9938367,
    "lon": -93.1874383,
    "name": "Robbie Stadium Support Building",
-   "scale": 0.006929422,
-   "sizeMeters": 72.2
+   "scale": 0.003045882,
+   "sizeMeters": 164.2
   },
   {
    "file": "buildings/203043793.glb",
@@ -1716,8 +1716,8 @@
    "lat": 44.9854062,
    "lon": -93.1825253,
    "name": "Snyder Hall",
-   "scale": 0.002822938,
-   "sizeMeters": 177.1
+   "scale": 0.001953378,
+   "sizeMeters": 256.0
   },
   {
    "file": "buildings/209471346.glb",
@@ -1725,8 +1725,8 @@
    "lat": 44.9889592,
    "lon": -93.2147978,
    "name": "Como Community Center",
-   "scale": 0.003351005,
-   "sizeMeters": 149.2
+   "scale": 0.002733418,
+   "sizeMeters": 182.9
   },
   {
    "file": "buildings/235398391.glb",
@@ -1734,8 +1734,8 @@
    "lat": 44.9782663,
    "lon": -93.2313193,
    "name": "17th Avenue Residence Hall",
-   "scale": 0.002491307,
-   "sizeMeters": 200.7
+   "scale": 0.001579372,
+   "sizeMeters": 316.6
   },
   {
    "file": "buildings/238570336.glb",
@@ -1743,8 +1743,8 @@
    "lat": 44.9895016,
    "lon": -93.1779972,
    "name": "Field Operations Building",
-   "scale": 0.006431337,
-   "sizeMeters": 77.7
+   "scale": 0.002945607,
+   "sizeMeters": 169.7
   },
   {
    "file": "buildings/238570337.glb",
@@ -1752,8 +1752,8 @@
    "lat": 44.9859125,
    "lon": -93.177321,
    "name": "Breeding House",
-   "scale": 0.005331316,
-   "sizeMeters": 93.8
+   "scale": 0.002691276,
+   "sizeMeters": 185.8
   },
   {
    "file": "buildings/238570338.glb",
@@ -1761,8 +1761,8 @@
    "lat": 44.9878613,
    "lon": -93.1789367,
    "name": "Agricultural Chemical Storage Building",
-   "scale": 0.005147753,
-   "sizeMeters": 97.1
+   "scale": 0.001990067,
+   "sizeMeters": 251.2
   },
   {
    "file": "buildings/255808937.glb",
@@ -1770,8 +1770,8 @@
    "lat": 44.9694899,
    "lon": -93.2446567,
    "name": "Herbert M. Hanson Jr. Hall",
-   "scale": 0.00320478,
-   "sizeMeters": 156.0
+   "scale": 0.001521434,
+   "sizeMeters": 328.6
   },
   {
    "file": "buildings/255808938.glb",
@@ -1779,8 +1779,8 @@
    "lat": 44.9692371,
    "lon": -93.2430565,
    "name": "Regis Center For Art (West)",
-   "scale": 0.002838817,
-   "sizeMeters": 176.1
+   "scale": 0.002020895,
+   "sizeMeters": 247.4
   },
   {
    "file": "buildings/255808939.glb",
@@ -1788,8 +1788,8 @@
    "lat": 44.969373,
    "lon": -93.2419674,
    "name": "Regis Center For Art (East)",
-   "scale": 0.002422641,
-   "sizeMeters": 206.4
+   "scale": 0.001645326,
+   "sizeMeters": 303.9
   },
   {
    "file": "buildings/255808940.glb",
@@ -1797,8 +1797,8 @@
    "lat": 44.9697353,
    "lon": -93.2408813,
    "name": "Middlebrook Hall",
-   "scale": 0.002065221,
-   "sizeMeters": 242.1
+   "scale": 0.001321324,
+   "sizeMeters": 378.4
   },
   {
    "file": "buildings/255808941.glb",
@@ -1806,8 +1806,8 @@
    "lat": 44.9708169,
    "lon": -93.2415725,
    "name": "Ferguson Hall",
-   "scale": 0.002392619,
-   "sizeMeters": 209.0
+   "scale": 0.001365777,
+   "sizeMeters": 366.1
   },
   {
    "file": "buildings/255808942.glb",
@@ -1815,8 +1815,8 @@
    "lat": 44.9704366,
    "lon": -93.2424649,
    "name": "Rarig Center",
-   "scale": 0.003893632,
-   "sizeMeters": 128.4
+   "scale": 0.001939801,
+   "sizeMeters": 257.8
   },
   {
    "file": "buildings/255808945.glb",
@@ -1824,8 +1824,8 @@
    "lat": 44.9716529,
    "lon": -93.2437624,
    "name": "Heller Hall",
-   "scale": 0.004315089,
-   "sizeMeters": 115.9
+   "scale": 0.002072301,
+   "sizeMeters": 241.3
   },
   {
    "file": "buildings/255808946.glb",
@@ -1833,8 +1833,8 @@
    "lat": 44.9715171,
    "lon": -93.242922,
    "name": "Social Sciences Building",
-   "scale": 0.003422675,
-   "sizeMeters": 146.1
+   "scale": 0.002672762,
+   "sizeMeters": 187.1
   },
   {
    "file": "buildings/255808947.glb",
@@ -1842,8 +1842,8 @@
    "lat": 44.9718387,
    "lon": -93.2433413,
    "name": "Blegen Hall",
-   "scale": 0.003717303,
-   "sizeMeters": 134.5
+   "scale": 0.001625388,
+   "sizeMeters": 307.6
   },
   {
    "file": "buildings/255808949.glb",
@@ -1851,8 +1851,8 @@
    "lat": 44.9724806,
    "lon": -93.2433428,
    "name": "West Bank Skyway",
-   "scale": 0.003813207,
-   "sizeMeters": 131.1
+   "scale": 0.001533241,
+   "sizeMeters": 326.1
   },
   {
    "file": "buildings/255808950.glb",
@@ -1860,8 +1860,8 @@
    "lat": 44.9730971,
    "lon": -93.2446767,
    "name": "Walter F. Mondale Hall",
-   "scale": 0.002170997,
-   "sizeMeters": 230.3
+   "scale": 0.001631061,
+   "sizeMeters": 306.5
   },
   {
    "file": "buildings/255808956.glb",
@@ -1869,8 +1869,8 @@
    "lat": 44.9720771,
    "lon": -93.2344992,
    "name": "Boynton Health Service",
-   "scale": 0.002612524,
-   "sizeMeters": 191.4
+   "scale": 0.001678341,
+   "sizeMeters": 297.9
   },
   {
    "file": "buildings/255808960.glb",
@@ -1878,8 +1878,8 @@
    "lat": 44.9741025,
    "lon": -93.2373232,
    "name": "Robert H. Bruininks Hall",
-   "scale": 0.00372069,
-   "sizeMeters": 134.4
+   "scale": 0.00178933,
+   "sizeMeters": 279.4
   },
   {
    "file": "buildings/255808962.glb",
@@ -1887,8 +1887,8 @@
    "lat": 44.9748927,
    "lon": -93.2373071,
    "name": "Appleby Hall",
-   "scale": 0.003799693,
-   "sizeMeters": 131.6
+   "scale": 0.001997588,
+   "sizeMeters": 250.3
   },
   {
    "file": "buildings/255808963.glb",
@@ -1896,8 +1896,8 @@
    "lat": 44.9755404,
    "lon": -93.2373889,
    "name": "Fraser Hall",
-   "scale": 0.003887164,
-   "sizeMeters": 128.6
+   "scale": 0.002075422,
+   "sizeMeters": 240.9
   },
   {
    "file": "buildings/255808964.glb",
@@ -1905,8 +1905,8 @@
    "lat": 44.9764784,
    "lon": -93.2353686,
    "name": "Northrop Memorial Auditorium",
-   "scale": 0.003542283,
-   "sizeMeters": 141.2
+   "scale": 0.001631618,
+   "sizeMeters": 306.4
   },
   {
    "file": "buildings/266210881.glb",
@@ -1914,8 +1914,8 @@
    "lat": 44.9881689,
    "lon": -93.2111294,
    "name": "Como Recycling Facility",
-   "scale": 0.006956252,
-   "sizeMeters": 71.9
+   "scale": 0.002517841,
+   "sizeMeters": 198.6
   },
   {
    "file": "buildings/266221225.glb",
@@ -1923,8 +1923,8 @@
    "lat": 44.9866513,
    "lon": -93.2114429,
    "name": "Heavy Equipment Building",
-   "scale": 0.005404446,
-   "sizeMeters": 92.5
+   "scale": 0.002214672,
+   "sizeMeters": 225.8
   },
   {
    "file": "buildings/266837661.glb",
@@ -1932,8 +1932,8 @@
    "lat": 44.9863464,
    "lon": -93.2114387,
    "name": "Steam Utilities Building",
-   "scale": 0.004980127,
-   "sizeMeters": 100.4
+   "scale": 0.001787977,
+   "sizeMeters": 279.6
   },
   {
    "file": "buildings/266847060.glb",
@@ -1941,8 +1941,8 @@
    "lat": 44.9728408,
    "lon": -93.2279151,
    "name": "717 Delaware Street",
-   "scale": 0.003105993,
-   "sizeMeters": 161.0
+   "scale": 0.001619736,
+   "sizeMeters": 308.7
   },
   {
    "file": "buildings/266854648.glb",
@@ -1950,8 +1950,8 @@
    "lat": 44.972754,
    "lon": -93.2244832,
    "name": "Dinnaken Office Building",
-   "scale": 0.003112727,
-   "sizeMeters": 160.6
+   "scale": 0.001799942,
+   "sizeMeters": 277.8
   },
   {
    "file": "buildings/266860001.glb",
@@ -1959,8 +1959,8 @@
    "lat": 44.9733247,
    "lon": -93.2309153,
    "name": "Densford Hall",
-   "scale": 0.0035074,
-   "sizeMeters": 142.6
+   "scale": 0.001774625,
+   "sizeMeters": 281.7
   },
   {
    "file": "buildings/266862141.glb",
@@ -1968,8 +1968,8 @@
    "lat": 44.9758124,
    "lon": -93.2328053,
    "name": "104 Union Street",
-   "scale": 0.007422999,
-   "sizeMeters": 67.4
+   "scale": 0.002072238,
+   "sizeMeters": 241.3
   },
   {
    "file": "buildings/266866545.glb",
@@ -1986,8 +1986,8 @@
    "lat": 44.9785327,
    "lon": -93.2389804,
    "name": "Child Development",
-   "scale": 0.002461112,
-   "sizeMeters": 203.2
+   "scale": 0.001696775,
+   "sizeMeters": 294.7
   },
   {
    "file": "buildings/267223140.glb",
@@ -1995,8 +1995,8 @@
    "lat": 44.9762585,
    "lon": -93.2373602,
    "name": "Wulling Hall",
-   "scale": 0.005037101,
-   "sizeMeters": 99.3
+   "scale": 0.002034136,
+   "sizeMeters": 245.8
   },
   {
    "file": "buildings/267226722.glb",
@@ -2004,8 +2004,8 @@
    "lat": 44.9743287,
    "lon": -93.2302609,
    "name": "Washington Avenue Parking Ramp Skyway",
-   "scale": 0.005371557,
-   "sizeMeters": 93.1
+   "scale": 0.002138571,
+   "sizeMeters": 233.8
   },
   {
    "file": "buildings/267233238.glb",
@@ -2013,8 +2013,8 @@
    "lat": 44.9945525,
    "lon": -93.1894283,
    "name": "Elizabeth Lyle Robbie Stadium",
-   "scale": 0.004186041,
-   "sizeMeters": 119.4
+   "scale": 0.002364686,
+   "sizeMeters": 211.4
   },
   {
    "file": "buildings/267234283.glb",
@@ -2022,8 +2022,8 @@
    "lat": 44.9985456,
    "lon": -93.1887641,
    "name": "Turf Management Center",
-   "scale": 0.004783047,
-   "sizeMeters": 104.5
+   "scale": 0.002308938,
+   "sizeMeters": 216.5
   },
   {
    "file": "buildings/267248993.glb",
@@ -2031,8 +2031,8 @@
    "lat": 44.9874622,
    "lon": -93.1750018,
    "name": "Equine Center Overflow Building",
-   "scale": 0.005405096,
-   "sizeMeters": 92.5
+   "scale": 0.002709949,
+   "sizeMeters": 184.5
   },
   {
    "file": "buildings/267262924.glb",
@@ -2040,8 +2040,8 @@
    "lat": 44.9902553,
    "lon": -93.1799531,
    "name": "Research Weather Station",
-   "scale": 0.005926429,
-   "sizeMeters": 84.4
+   "scale": 0.002834984,
+   "sizeMeters": 176.4
   },
   {
    "file": "buildings/267286647.glb",
@@ -2049,8 +2049,8 @@
    "lat": 44.9858348,
    "lon": -93.1806996,
    "name": "Seed Stocks",
-   "scale": 0.006037395,
-   "sizeMeters": 82.8
+   "scale": 0.002851794,
+   "sizeMeters": 175.3
   },
   {
    "file": "buildings/267288148.glb",
@@ -2058,8 +2058,8 @@
    "lat": 44.9857595,
    "lon": -93.180996,
    "name": "Seed Storage South",
-   "scale": 0.004148736,
-   "sizeMeters": 120.5
+   "scale": 0.002428199,
+   "sizeMeters": 205.9
   },
   {
    "file": "buildings/267292885.glb",
@@ -2067,8 +2067,8 @@
    "lat": 44.9894781,
    "lon": -93.1777191,
    "name": "Turf Shed",
-   "scale": 0.006685802,
-   "sizeMeters": 74.8
+   "scale": 0.002997865,
+   "sizeMeters": 166.8
   },
   {
    "file": "buildings/267299673.glb",
@@ -2076,8 +2076,8 @@
    "lat": 44.9742447,
    "lon": -93.2423657,
    "name": "Horizontal Groundwater Recovery Well",
-   "scale": 0.007392456,
-   "sizeMeters": 67.6
+   "scale": 0.003132115,
+   "sizeMeters": 159.6
   },
   {
    "file": "buildings/267787439.glb",
@@ -2085,8 +2085,8 @@
    "lat": 44.9744522,
    "lon": -93.2450989,
    "name": "Sportsfield Service Building",
-   "scale": 0.007256309,
-   "sizeMeters": 68.9
+   "scale": 0.002574912,
+   "sizeMeters": 194.2
   },
   {
    "file": "buildings/278676914.glb",
@@ -2094,8 +2094,8 @@
    "lat": 44.987306,
    "lon": -93.1863717,
    "name": "Metering Station",
-   "scale": 0.006886923,
-   "sizeMeters": 72.6
+   "scale": 0.002314291,
+   "sizeMeters": 216.0
   },
   {
    "file": "buildings/278676915.glb",
@@ -2103,8 +2103,8 @@
    "lat": 44.987385,
    "lon": -93.1844969,
    "name": "Spherical Water Tank",
-   "scale": 0.007281011,
-   "sizeMeters": 68.7
+   "scale": 0.002244284,
+   "sizeMeters": 222.8
   },
   {
    "file": "buildings/283221422.glb",
@@ -2112,8 +2112,8 @@
    "lat": 44.9775734,
    "lon": -93.2337777,
    "name": "Nolte Center Garage",
-   "scale": 0.003570485,
-   "sizeMeters": 140.0
+   "scale": 0.002090272,
+   "sizeMeters": 239.2
   },
   {
    "file": "buildings/284697367.glb",
@@ -2121,8 +2121,8 @@
    "lat": 44.9771381,
    "lon": -93.2318426,
    "name": "Armory Garage",
-   "scale": 0.003829161,
-   "sizeMeters": 130.6
+   "scale": 0.001894586,
+   "sizeMeters": 263.9
   },
   {
    "file": "buildings/289784616.glb",
@@ -2130,8 +2130,8 @@
    "lat": 44.9717831,
    "lon": -93.2353545,
    "name": "East River Road Garage",
-   "scale": 0.004285554,
-   "sizeMeters": 116.7
+   "scale": 0.002238847,
+   "sizeMeters": 223.3
   },
   {
    "file": "buildings/580258639.glb",
@@ -2139,8 +2139,8 @@
    "lat": 44.9911481,
    "lon": -93.1880283,
    "name": "Bell Museum",
-   "scale": 0.003216336,
-   "sizeMeters": 155.5
+   "scale": 0.002020558,
+   "sizeMeters": 247.5
   },
   {
    "file": "buildings/16122796.glb",
@@ -2148,10 +2148,11 @@
    "lat": 44.975418,
    "lon": -93.2330897,
    "name": "Mechanical Engineering",
-   "scale": 0.002988429,
-   "sizeMeters": 167.3
+   "scale": 0.001519375,
+   "sizeMeters": 329.1
   }
  ],
  "license": "© OpenStreetMap contributors",
+ "marginMeters": 76.0,
  "neighbors": true
 }
