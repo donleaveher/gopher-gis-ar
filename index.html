@@ -173,9 +173,17 @@
     #facts dt { color: var(--muted-foreground); }
     #facts dd { margin: 0; font-weight: 500; text-align: right; }
     #size { font-family: "Geist Mono", ui-monospace, monospace; font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; }
-    #building-search { min-width: 0; margin: 0; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
-    #building-search:disabled { opacity: 0.55; }   /* until the model has loaded */
+    #building-search, #range { min-width: 0; margin: 0; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+    #building-search:disabled, #range:disabled { opacity: 0.55; }   /* until the model has loaded */
     #building-search label { display: block; margin-bottom: 8px; font-weight: 600; }
+    /* Campus building's page: how far around it the other buildings stay as they are. */
+    #range { display: grid; gap: 10px; }
+    #range[hidden] { display: none; }
+    #range-head { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+    #range-value { font-variant-numeric: tabular-nums; }
+    #range-input { width: 100%; margin: 0; accent-color: var(--primary); }
+    #range .segments label { flex: 1; }
+    #range p { font-size: 13px; }
     .search-controls { display: flex; gap: 8px; }
     #search { min-width: 0; flex: 1; }
     #search, #clear-search, #pick {
@@ -189,7 +197,7 @@
     #pick:empty { visibility: hidden; }   /* no options until the model has loaded; keeps its place */
     #search-status { margin-top: 8px; min-height: 1.5em; font-size: 13px; }   /* keeps its line while it is empty */
     @media (pointer: coarse) {
-      .tabs button, #search, #clear-search, #pick, #find-input, #ar-button, .segments label { height: auto; min-height: 44px; }
+      .tabs button, #search, #clear-search, #pick, #find-input, #ar-button, .segments label, #range-input { height: auto; min-height: 44px; }
       #search, #pick, #find-input { font-size: 16px; }   /* under 16px iOS zooms in on focus */
       #find-list li { padding: 11px 10px; }
     }
@@ -374,6 +382,15 @@
         <select id="pick" aria-label="Building"></select>
         <p id="search-status" class="muted" role="status"></p>
       </fieldset>
+      <fieldset id="range" hidden disabled>
+        <div id="range-head"><label for="range-input">Show buildings within</label><output id="range-value" for="range-input"></output></div>
+        <input id="range-input" type="range" min="0" step="1">
+        <div class="segments" role="radiogroup" aria-label="Buildings farther away">
+          <label><input type="radio" name="outside" value="fade" checked>Fade the rest</label>
+          <label><input type="radio" name="outside" value="hide">Hide the rest</label>
+        </div>
+        <p class="muted">Measured wall to wall. The ground and streets keep their size. Hide may not carry into AR.</p>
+      </fieldset>
       <dl id="facts">
         <div><dt>Size (W × H × D)</dt><dd id="size"></dd></div>
         <div id="area-row" hidden><dt>Area</dt><dd id="area"></dd></div>
@@ -382,7 +399,9 @@
         <div class="building-row" hidden><dt>Building</dt><dd id="building-name"></dd></div>
         <div class="building-row" hidden><dt>Height</dt><dd id="building-height"></dd></div>
         <div class="building-row" hidden><dt>Footprint</dt><dd id="building-footprint"></dd></div>
+        <div class="building-row" hidden><dt>Model</dt><dd><a id="building-open">Open this building</a></dd></div>
         <div class="building-row" hidden><dt>OpenStreetMap</dt><dd><a id="building-osm" target="_blank" rel="noopener">Look it up</a></dd></div>
+        <div class="building-row" hidden><dt>Google Maps</dt><dd><a id="building-gmaps" target="_blank" rel="noopener">Look it up</a></dd></div>
       </dl>
     </section>
 
@@ -450,13 +469,17 @@
     //            plate, which is wider than the square asked for when a building reaches past it,
     //            and the options it was run with. groupByCategory false means one mesh per building, named after it,
     //            which turns on the building list, the search and click-to-highlight.
+    //   lat, lon  center of the model, only when the file records it (asset.extras); not used yet
+    // A building picked in a model that is also in buildings.json gets "Open this building". It is
+    // matched by the OSM id in its GLB node (extras.osmId), or, in a GLB without ids, by a name that
+    // only one building in buildings.json has.
     // Models made from OpenStreetMap data need the license "© OpenStreetMap contributors".
     //
     // Campus buildings come from buildings.json, written with buildings/<OSM id>.glb by
     // ar_buildings (plugins/ar/BuildingsMain.cpp). "Find a campus building" searches it and shows
     // the chosen one like a model, at ?building=<OSM id>. Without buildings.json the field stays hidden.
     var models = [];                   // entries of models.json
-    var campus = null;                 // buildings.json: { license, neighbors, buildings: [{ id, name, file, ... }] }
+    var campus = null;                 // buildings.json: { license, neighbors, marginMeters, buildings: [{ id, name, file, ... }] }
     var campusModels = {};             // OSM id -> the entry show() takes, made once so show() can tell it is the same
 
     var viewer = document.querySelector('model-viewer');
@@ -468,8 +491,12 @@
     var buildings = [];
     var current;                       // models.json entry of the model on screen
     var ready = false;                 // current has loaded (viewer.loaded lags behind a change of src)
-    var picked = null, pickedColor;    // highlighted building's material, and its own color
+    var picked = null;                 // highlighted building's material
     var home = null;                   // on a campus building's page, that building: picked whenever no other is
+    var base = [];                     // by material index, buildings only: { color, mode } as loaded (see paint())
+    var maxFeet = 0;                   // buildings.json marginMeters in feet; 0 = no range slider
+    var rangeFeet = 0, outside = 'fade';   // the slider and Fade / Hide; kept when another building is opened
+    var backTo = null;                 // the model "Open this building" left, which Back returns to
     var touch = matchMedia('(pointer: coarse)').matches;
     function byId(id) { return document.getElementById(id); }
 
@@ -503,39 +530,89 @@
     // Highlights one building (a material of the model) in solid UMN gold; null clears it.
     // The highlight is part of the model, so it is also there in AR.
     function pick(material) {
-      if (picked) picked.pbrMetallicRoughness.setBaseColorFactor(pickedColor);
       picked = material && isBuilding(material) ? material : home;
-      if (picked) {
-        pickedColor = picked.pbrMetallicRoughness.baseColorFactor.slice();
-        // Linear RGB of #ffcc33. The alpha of 1 makes the see-through building solid.
-        picked.pbrMetallicRoughness.setBaseColorFactor([1, 0.604, 0.033, 1]);
-      }
       pickList.value = picked ? viewer.model.materials.indexOf(picked) : '';
       note(picked ? picked.name || 'Unnamed building' : '');   // the list may be off screen on a phone
+      paint();
       showBuilding();
+    }
+
+    // The one place that colors buildings, always from the colors they loaded with, so the gold,
+    // the range and Fade / Hide never undo each other. First rule that applies:
+    // picked -> gold; outside the range -> hidden (alpha 0) or faded (see-through grey); else as loaded.
+    function paint() {
+      if (!ready) return;              // show() calls pick() while the old model is still there
+      viewer.model.materials.forEach(function (material, i) {
+        var b = base[i], color, mode;
+        if (!b) return;                // ground, paths, roads
+        if (material === picked) {
+          color = [1, 0.604, 0.033, 1];   // linear RGB of #ffcc33; alpha 1 makes it solid
+          mode = 'OPAQUE';
+        } else if (!inRange(i)) {
+          color = outside === 'hide' ? b.color.slice(0, 3).concat(0) : [0.5, 0.5, 0.5, 0.35];
+          mode = 'BLEND';
+        } else {
+          color = b.color;
+          mode = b.mode;
+        }
+        material.pbrMetallicRoughness.setBaseColorFactor(color);
+        material.setAlphaMode(mode);
+      });
+    }
+
+    // On a campus building's page: is building i (material index) within the slider's range of it?
+    // Edge to edge between the bounding boxes, on the ground only (x and z), so a building counts as
+    // soon as any part of it is in range. The plate is square, so its corners hold buildings farther
+    // away than marginMeters: at the slider's end everything shows. Until the boxes are read, all do.
+    function inRange(i) {
+      var h = home && buildingBoxes[viewer.model.materials.indexOf(home)], b = buildingBoxes[i];
+      if (!current.building || !maxFeet || rangeFeet >= maxFeet || !h || !b) return true;
+      var dx = Math.max(0, b[0] - h[2], h[0] - b[2]), dz = Math.max(0, b[1] - h[3], h[1] - b[3]);
+      return Math.hypot(dx, dz) / current.scale / 0.3048 <= rangeFeet;
     }
 
     // Size of each building in meters, by material index, read from the GLB itself:
     // the POSITION accessor's min and max are its bounding box (glTF y is up).
-    var buildingSizes = {};
+    var buildingSizes = {}, buildingIds = {};   // by material index; ids from the nodes' extras.osmId
+    var buildingBoxes = {};            // by material index: [min x, min z, max x, max z] in model units
     function readBuildingSizes(m) {
       fetch(m.file).then(function (response) {
         return response.arrayBuffer();
       }).then(function (buffer) {
         var jsonLength = new DataView(buffer).getUint32(12, true);   // first chunk is the JSON
         var gltf = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 20, jsonLength)));
-        var sizes = {};
+        var sizes = {}, boxes = {};
         gltf.meshes.forEach(function (mesh) {
           mesh.primitives.forEach(function (primitive) {
             var box = gltf.accessors[primitive.attributes.POSITION];
             if (primitive.material === undefined || !box.min) return;
             sizes[primitive.material] = [0, 1, 2].map(function (i) { return (box.max[i] - box.min[i]) / m.scale; });
+            boxes[primitive.material] = [box.min[0], box.min[2], box.max[0], box.max[2]];
           });
+        });
+        var ids = {};
+        (gltf.nodes || []).forEach(function (node) {
+          if (!node.extras || !node.extras.osmId || node.mesh === undefined) return;
+          gltf.meshes[node.mesh].primitives.forEach(function (primitive) { ids[primitive.material] = node.extras.osmId; });
         });
         if (m !== current) return;     // another tab was opened meanwhile
         buildingSizes = sizes;
+        buildingIds = ids;
+        buildingBoxes = boxes;
+        paint();                       // the range needs the boxes, which may come after the load event
         showBuilding();
       }).catch(function () {});       // the rows then just leave out the size
+    }
+
+    // The buildings.json entry of a picked building, or null: by OSM id when the GLB has ids,
+    // otherwise by name, and only when no other building has that name.
+    function lookupCampus(material) {
+      if (!campus || !material) return null;
+      var id = buildingIds[viewer.model.materials.indexOf(material)];
+      var found = campus.buildings.filter(function (b) {
+        return Object.keys(buildingIds).length ? b.id === id : material.name && b.name === material.name;
+      });
+      return found.length === 1 ? found[0] : null;
     }
 
     // Properties of the picked building, under the model's own facts.
@@ -552,6 +629,17 @@
       var link = byId('building-osm');
       link.parentNode.parentNode.hidden = !picked.name;
       link.href = 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(picked.name + ', Minneapolis');
+      // Google Maps URLs (no key): a campus building's page knows where its building is; else by name.
+      var gmaps = byId('building-gmaps');
+      gmaps.parentNode.parentNode.hidden = !picked.name;
+      gmaps.href = picked === home && typeof current.lat === 'number' ?
+        'https://www.google.com/maps/@?api=1&map_action=map&center=' + current.lat + ',' + current.lon + '&zoom=18&basemap=satellite' :
+        'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(picked.name + ', Minneapolis');
+      // Only from a model, not from a campus building's page: Back goes one step.
+      var open = byId('building-open');
+      open.campus = !current.building && lookupCampus(picked);
+      open.parentNode.parentNode.hidden = !open.campus;
+      if (open.campus) open.href = '?building=' + open.campus.id;
     }
 
     function drawQr() {
@@ -562,10 +650,28 @@
       byId('qr-code').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
     }
 
-    function show(m) {
+    // This page's address, so it can be shared: ?model=coffman opens the Coffman model,
+    // ?building=<OSM id> a campus building, plus &range=<feet>&outside=hide when they are not the
+    // defaults (the whole plate, Fade), so a plain building link means what it always did.
+    function pageUrl() {
+      if (!current.building) return current === models[0] ? location.pathname : '?model=' + encodeURIComponent(current.id);
+      return '?building=' + current.building + (maxFeet && rangeFeet < maxFeet ? '&range=' + rangeFeet : '') +
+        (maxFeet && outside === 'hide' ? '&outside=hide' : '');
+    }
+
+    function showRange() {
+      byId('range-input').value = rangeFeet;
+      byId('range-value').textContent = rangeFeet >= maxFeet ? 'All' : rangeFeet + ' ft';
+      byId('range-input').setAttribute('aria-valuetext', byId('range-value').textContent);
+    }
+
+    function show(m, from) {
       if (m === current) return;       // same src again fires no load event
       current = m;
+      backTo = from || null;
       buildingSizes = {};
+      buildingIds = {};
+      buildingBoxes = {};
       home = null;
       pick(null);
       if (m.groupByCategory === false && m.scale) readBuildingSizes(m);
@@ -581,6 +687,9 @@
       byId('building-search').disabled = true;
       byId('search-status').textContent = '';
       pickList.innerHTML = '';
+      // The range slider: campus buildings only, and only with an index that says how far it goes.
+      byId('range').hidden = !m.building || !maxFeet;
+      byId('range').disabled = true;
       viewer.setAttribute('src', m.file);
       viewer.setAttribute('alt', m.alt || m.title);
       viewer.setAttribute('camera-orbit', m.orbit || '-35deg 70deg 170%');
@@ -604,9 +713,8 @@
       });
       byId('find-input').value = m.building ? m.title : '';
       byId('back').hidden = !m.building;
-      // Keeps the address shareable: ?model=coffman opens the Coffman model, ?building=<OSM id> a campus building.
-      history.replaceState(null, '', m.building ? '?building=' + m.building :
-        m === models[0] ? location.pathname : '?model=' + encodeURIComponent(m.id));
+      byId('back').textContent = '← Back to ' + (backTo || models[0]).title;
+      history.replaceState(null, '', pageUrl());
       drawQr();
     }
 
@@ -625,6 +733,11 @@
       // A phone without AR is most often an in-app browser (opened from a chat or a QR scanner).
       if (touch && !viewer.canActivateAR) byId('qr-title').textContent = 'AR is not available in this browser';
 
+      // The colors paint() starts from, before anything changes them.
+      base = viewer.model.materials.map(function (material) {
+        return isBuilding(material) ?
+          { color: material.pbrMetallicRoughness.baseColorFactor.slice(), mode: material.getAlphaMode() } : null;
+      });
       // A campus building's page is about that building, so it starts picked (its height and
       // footprint show) and comes back when the pick is cleared. The exporter wrote it solid gold
       // (alpha 1; the others are see-through). Its own colour becomes a neighbour's blue, so that
@@ -633,9 +746,10 @@
         home = viewer.model.materials.filter(function (material) {
           return isBuilding(material) && material.pbrMetallicRoughness.baseColorFactor[3] === 1;
         })[0] || null;
-        if (home) home.pbrMetallicRoughness.setBaseColorFactor([0.14, 0.4, 0.93, 0.82]);
-        pick(null);
+        if (home) base[viewer.model.materials.indexOf(home)] = { color: [0.14, 0.4, 0.93, 0.82], mode: 'BLEND' };
+        byId('range').disabled = false;
       }
+      pick(null);
 
       // The list does the same as clicking a building, and works from the keyboard.
       if (current.groupByCategory !== false) return;
@@ -673,14 +787,45 @@
       if (!ready || current.groupByCategory !== false) return;
       if (Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 6) return;
       var material = viewer.materialFromPoint(e.clientX, e.clientY);
+      // A hidden building still catches the click; it counts as empty ground.
+      if (material && outside === 'hide' && !inRange(viewer.model.materials.indexOf(material))) material = null;
       if (material && isBuilding(material)) {
         searchInput.value = '';
         updateBuildingList();
       }
       pick(material);
     });
+    // The range slider and Fade / Hide repaint as they move; the address and the QR code follow
+    // when the slider is let go (drawing the QR code on every step is wasted work).
+    function rangeChanged() {
+      // A picked building that is now hidden can no longer be seen: back to this page's building.
+      if (picked && outside === 'hide' && !inRange(viewer.model.materials.indexOf(picked))) pick(null);
+      else paint();
+    }
+    function rangeSettled() {
+      history.replaceState(null, '', pageUrl());
+      drawQr();
+    }
+    byId('range-input').addEventListener('input', function () {
+      rangeFeet = Number(this.value);
+      showRange();
+      rangeChanged();
+    });
+    byId('range-input').addEventListener('change', rangeSettled);
+    [].forEach.call(document.querySelectorAll('input[name="outside"]'), function (radio) {
+      radio.addEventListener('change', function () {
+        outside = radio.value;
+        rangeChanged();
+        rangeSettled();
+      });
+    });
     arButton.addEventListener('click', function () { viewer.activateAR(); });
-    byId('back').addEventListener('click', function () { show(models[0]); });
+    byId('back').addEventListener('click', function () { show(backTo || models[0]); });
+    byId('building-open').addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // a new tab or window opens the address itself
+      e.preventDefault();
+      show(campusModel(this.campus), current);
+    });
     [].forEach.call(document.querySelectorAll('input[name="theme"]'), function (radio) {
       radio.checked = radio.value === themeChoice;
       radio.addEventListener('change', function () {
@@ -741,11 +886,11 @@
         campusModels[b.id] = {
           building: b.id, file: b.file, title: b.name, orbit: '-30deg 55deg 115%',
           alt: b.name + ' at the University of Minnesota as a gold block, with ' + around + ' around it',
-          about: b.name + ' (in gold) with ' + around + ' up to 30 m around it, written by our exporter at 1:' +
+          about: b.name + ' (in gold) with ' + around + ' up to ' + (campus.marginMeters != null ? campus.marginMeters : 30) + ' m around it, written by our exporter at 1:' +
             Math.round(1 / b.scale) + '. In AR the plate is ' + Math.round(b.sizeMeters * b.scale * 100) + ' cm wide.',
           source: 'OpenStreetMap', sourceUrl: 'https://www.openstreetmap.org/copyright',
           license: campus.license || '© OpenStreetMap contributors',
-          sizeMeters: b.sizeMeters, scale: b.scale, groupByCategory: false
+          sizeMeters: b.sizeMeters, scale: b.scale, lat: b.lat, lon: b.lon, groupByCategory: false
         };
       }
       return campusModels[b.id];
@@ -847,12 +992,22 @@
         tab.addEventListener('click', function () { show(m); });
         tabs.push(tab);
       });
-      byId('back').textContent = '← Back to ' + models[0].title;
       if (lists[1] && Array.isArray(lists[1].buildings) && lists[1].buildings.length) {
         campus = lists[1];
         byId('find').hidden = false;
       }
       var params = new URLSearchParams(location.search);
+      // The range slider, when the index says how far around each building it goes. A range that
+      // is not a number is left out; one past either end is moved to it.
+      if (campus && campus.marginMeters > 0) {
+        maxFeet = Math.round(campus.marginMeters / 0.3048);
+        var asked = (params.get('range') || '').trim();
+        rangeFeet = asked && isFinite(asked) ? Math.max(0, Math.min(maxFeet, Math.round(Number(asked)))) : maxFeet;
+        outside = params.get('outside') === 'hide' ? 'hide' : 'fade';
+        byId('range-input').max = maxFeet;
+        document.querySelector('input[name="outside"][value="' + outside + '"]').checked = true;
+        showRange();
+      }
       var building = campus && campus.buildings.filter(function (b) { return String(b.id) === params.get('building'); })[0];
       show(building ? campusModel(building) :
         models.filter(function (m) { return m.id === params.get('model'); })[0] || models[0]);

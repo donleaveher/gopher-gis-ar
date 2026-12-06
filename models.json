@@ -11,6 +11,8 @@
     "orbit": "-30deg 55deg 115%",
     "sizeMeters": 571,
     "scale": 0.001,
+    "lat": 44.9748,
+    "lon": -93.2353,
     "groupByCategory": false
   },
   {
@@ -25,6 +27,8 @@
     "orbit": "-30deg 55deg 115%",
     "sizeMeters": 571,
     "scale": 0.001,
+    "lat": 44.9748,
+    "lon": -93.2353,
     "groupByCategory": true
   },
   {
@@ -38,7 +42,9 @@
     "license": "© OpenStreetMap contributors",
     "orbit": "-30deg 55deg 115%",
     "sizeMeters": 153,
-    "scale": 0.003264,
+    "scale": 0.003263977,
+    "lat": 44.9728235,
+    "lon": -93.23535,
     "groupByCategory": false
   }
 ]
