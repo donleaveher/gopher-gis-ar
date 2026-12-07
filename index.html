@@ -173,17 +173,9 @@
     #facts dt { color: var(--muted-foreground); }
     #facts dd { margin: 0; font-weight: 500; text-align: right; }
     #size { font-family: "Geist Mono", ui-monospace, monospace; font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; }
-    #building-search, #range { min-width: 0; margin: 0; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
-    #building-search:disabled, #range:disabled { opacity: 0.55; }   /* until the model has loaded */
+    #building-search { min-width: 0; margin: 0; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+    #building-search:disabled { opacity: 0.55; }   /* until the model has loaded */
     #building-search label { display: block; margin-bottom: 8px; font-weight: 600; }
-    /* Campus building's page: how far around it the other buildings stay as they are. */
-    #range { display: grid; gap: 10px; }
-    #range[hidden] { display: none; }
-    #range-head { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
-    #range-value { font-variant-numeric: tabular-nums; }
-    #range-input { width: 100%; margin: 0; accent-color: var(--primary); }
-    #range .segments label { flex: 1; }
-    #range p { font-size: 13px; }
     .search-controls { display: flex; gap: 8px; }
     #search { min-width: 0; flex: 1; }
     #search, #clear-search, #pick {
@@ -197,7 +189,7 @@
     #pick:empty { visibility: hidden; }   /* no options until the model has loaded; keeps its place */
     #search-status { margin-top: 8px; min-height: 1.5em; font-size: 13px; }   /* keeps its line while it is empty */
     @media (pointer: coarse) {
-      .tabs button, #search, #clear-search, #pick, #find-input, #ar-button, .segments label, #range-input { height: auto; min-height: 44px; }
+      .tabs button, #search, #clear-search, #pick, #find-input, #ar-button, .segments label { height: auto; min-height: 44px; }
       #search, #pick, #find-input { font-size: 16px; }   /* under 16px iOS zooms in on focus */
       #find-list li { padding: 11px 10px; }
     }
@@ -382,15 +374,6 @@
         <select id="pick" aria-label="Building"></select>
         <p id="search-status" class="muted" role="status"></p>
       </fieldset>
-      <fieldset id="range" hidden disabled>
-        <div id="range-head"><label for="range-input">Show buildings within</label><output id="range-value" for="range-input"></output></div>
-        <input id="range-input" type="range" min="0" step="1">
-        <div class="segments" role="radiogroup" aria-label="Buildings farther away">
-          <label><input type="radio" name="outside" value="fade" checked>Fade the rest</label>
-          <label><input type="radio" name="outside" value="hide">Hide the rest</label>
-        </div>
-        <p class="muted">Measured wall to wall. The ground and streets keep their size. Hide may not carry into AR.</p>
-      </fieldset>
       <dl id="facts">
         <div><dt>Size (W × H × D)</dt><dd id="size"></dd></div>
         <div id="area-row" hidden><dt>Area</dt><dd id="area"></dd></div>
@@ -494,8 +477,6 @@
     var picked = null;                 // highlighted building's material
     var home = null;                   // on a campus building's page, that building: picked whenever no other is
     var base = [];                     // by material index, buildings only: { color, mode } as loaded (see paint())
-    var maxFeet = 0;                   // buildings.json marginMeters in feet; 0 = no range slider
-    var rangeFeet = 0, outside = 'fade';   // the slider and Fade / Hide; kept when another building is opened
     var backTo = null;                 // the model "Open this building" left, which Back returns to
     var touch = matchMedia('(pointer: coarse)').matches;
     function byId(id) { return document.getElementById(id); }
@@ -537,9 +518,8 @@
       showBuilding();
     }
 
-    // The one place that colors buildings, always from the colors they loaded with, so the gold,
-    // the range and Fade / Hide never undo each other. First rule that applies:
-    // picked -> gold; outside the range -> hidden (alpha 0) or faded (see-through grey); else as loaded.
+    // The one place that colors buildings, always from the colors they loaded with:
+    // picked -> gold; else as loaded.
     function paint() {
       if (!ready) return;              // show() calls pick() while the old model is still there
       viewer.model.materials.forEach(function (material, i) {
@@ -548,9 +528,6 @@
         if (material === picked) {
           color = [1, 0.604, 0.033, 1];   // linear RGB of #ffcc33; alpha 1 makes it solid
           mode = 'OPAQUE';
-        } else if (!inRange(i)) {
-          color = outside === 'hide' ? b.color.slice(0, 3).concat(0) : [0.5, 0.5, 0.5, 0.35];
-          mode = 'BLEND';
         } else {
           color = b.color;
           mode = b.mode;
@@ -560,34 +537,21 @@
       });
     }
 
-    // On a campus building's page: is building i (material index) within the slider's range of it?
-    // Edge to edge between the bounding boxes, on the ground only (x and z), so a building counts as
-    // soon as any part of it is in range. The plate is square, so its corners hold buildings farther
-    // away than marginMeters: at the slider's end everything shows. Until the boxes are read, all do.
-    function inRange(i) {
-      var h = home && buildingBoxes[viewer.model.materials.indexOf(home)], b = buildingBoxes[i];
-      if (!current.building || !maxFeet || rangeFeet >= maxFeet || !h || !b) return true;
-      var dx = Math.max(0, b[0] - h[2], h[0] - b[2]), dz = Math.max(0, b[1] - h[3], h[1] - b[3]);
-      return Math.hypot(dx, dz) / current.scale / 0.3048 <= rangeFeet;
-    }
-
     // Size of each building in meters, by material index, read from the GLB itself:
     // the POSITION accessor's min and max are its bounding box (glTF y is up).
     var buildingSizes = {}, buildingIds = {};   // by material index; ids from the nodes' extras.osmId
-    var buildingBoxes = {};            // by material index: [min x, min z, max x, max z] in model units
     function readBuildingSizes(m) {
       fetch(m.file).then(function (response) {
         return response.arrayBuffer();
       }).then(function (buffer) {
         var jsonLength = new DataView(buffer).getUint32(12, true);   // first chunk is the JSON
         var gltf = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 20, jsonLength)));
-        var sizes = {}, boxes = {};
+        var sizes = {};
         gltf.meshes.forEach(function (mesh) {
           mesh.primitives.forEach(function (primitive) {
             var box = gltf.accessors[primitive.attributes.POSITION];
             if (primitive.material === undefined || !box.min) return;
             sizes[primitive.material] = [0, 1, 2].map(function (i) { return (box.max[i] - box.min[i]) / m.scale; });
-            boxes[primitive.material] = [box.min[0], box.min[2], box.max[0], box.max[2]];
           });
         });
         var ids = {};
@@ -598,8 +562,6 @@
         if (m !== current) return;     // another tab was opened meanwhile
         buildingSizes = sizes;
         buildingIds = ids;
-        buildingBoxes = boxes;
-        paint();                       // the range needs the boxes, which may come after the load event
         showBuilding();
       }).catch(function () {});       // the rows then just leave out the size
     }
@@ -651,18 +613,10 @@
     }
 
     // This page's address, so it can be shared: ?model=coffman opens the Coffman model,
-    // ?building=<OSM id> a campus building, plus &range=<feet>&outside=hide when they are not the
-    // defaults (the whole plate, Fade), so a plain building link means what it always did.
+    // ?building=<OSM id> a campus building.
     function pageUrl() {
       if (!current.building) return current === models[0] ? location.pathname : '?model=' + encodeURIComponent(current.id);
-      return '?building=' + current.building + (maxFeet && rangeFeet < maxFeet ? '&range=' + rangeFeet : '') +
-        (maxFeet && outside === 'hide' ? '&outside=hide' : '');
-    }
-
-    function showRange() {
-      byId('range-input').value = rangeFeet;
-      byId('range-value').textContent = rangeFeet >= maxFeet ? 'All' : rangeFeet + ' ft';
-      byId('range-input').setAttribute('aria-valuetext', byId('range-value').textContent);
+      return '?building=' + current.building;
     }
 
     function show(m, from) {
@@ -671,7 +625,6 @@
       backTo = from || null;
       buildingSizes = {};
       buildingIds = {};
-      buildingBoxes = {};
       home = null;
       pick(null);
       if (m.groupByCategory === false && m.scale) readBuildingSizes(m);
@@ -687,9 +640,6 @@
       byId('building-search').disabled = true;
       byId('search-status').textContent = '';
       pickList.innerHTML = '';
-      // The range slider: campus buildings only, and only with an index that says how far it goes.
-      byId('range').hidden = !m.building || !maxFeet;
-      byId('range').disabled = true;
       viewer.setAttribute('src', m.file);
       viewer.setAttribute('alt', m.alt || m.title);
       viewer.setAttribute('camera-orbit', m.orbit || '-35deg 70deg 170%');
@@ -747,7 +697,6 @@
           return isBuilding(material) && material.pbrMetallicRoughness.baseColorFactor[3] === 1;
         })[0] || null;
         if (home) base[viewer.model.materials.indexOf(home)] = { color: [0.14, 0.4, 0.93, 0.82], mode: 'BLEND' };
-        byId('range').disabled = false;
       }
       pick(null);
 
@@ -787,37 +736,11 @@
       if (!ready || current.groupByCategory !== false) return;
       if (Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 6) return;
       var material = viewer.materialFromPoint(e.clientX, e.clientY);
-      // A hidden building still catches the click; it counts as empty ground.
-      if (material && outside === 'hide' && !inRange(viewer.model.materials.indexOf(material))) material = null;
       if (material && isBuilding(material)) {
         searchInput.value = '';
         updateBuildingList();
       }
       pick(material);
-    });
-    // The range slider and Fade / Hide repaint as they move; the address and the QR code follow
-    // when the slider is let go (drawing the QR code on every step is wasted work).
-    function rangeChanged() {
-      // A picked building that is now hidden can no longer be seen: back to this page's building.
-      if (picked && outside === 'hide' && !inRange(viewer.model.materials.indexOf(picked))) pick(null);
-      else paint();
-    }
-    function rangeSettled() {
-      history.replaceState(null, '', pageUrl());
-      drawQr();
-    }
-    byId('range-input').addEventListener('input', function () {
-      rangeFeet = Number(this.value);
-      showRange();
-      rangeChanged();
-    });
-    byId('range-input').addEventListener('change', rangeSettled);
-    [].forEach.call(document.querySelectorAll('input[name="outside"]'), function (radio) {
-      radio.addEventListener('change', function () {
-        outside = radio.value;
-        rangeChanged();
-        rangeSettled();
-      });
     });
     arButton.addEventListener('click', function () { viewer.activateAR(); });
     byId('back').addEventListener('click', function () { show(backTo || models[0]); });
@@ -997,17 +920,6 @@
         byId('find').hidden = false;
       }
       var params = new URLSearchParams(location.search);
-      // The range slider, when the index says how far around each building it goes. A range that
-      // is not a number is left out; one past either end is moved to it.
-      if (campus && campus.marginMeters > 0) {
-        maxFeet = Math.round(campus.marginMeters / 0.3048);
-        var asked = (params.get('range') || '').trim();
-        rangeFeet = asked && isFinite(asked) ? Math.max(0, Math.min(maxFeet, Math.round(Number(asked)))) : maxFeet;
-        outside = params.get('outside') === 'hide' ? 'hide' : 'fade';
-        byId('range-input').max = maxFeet;
-        document.querySelector('input[name="outside"][value="' + outside + '"]').checked = true;
-        showRange();
-      }
       var building = campus && campus.buildings.filter(function (b) { return String(b.id) === params.get('building'); })[0];
       show(building ? campusModel(building) :
         models.filter(function (m) { return m.id === params.get('model'); })[0] || models[0]);
