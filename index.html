@@ -29,7 +29,8 @@
   <!-- Version pinned on purpose: bump only after re-testing on an iPhone and an Android phone. -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
   <style>
-    /* Black and white only, so the model is the one thing on the page with colour. The dark
+    /* Black and white only, so the model is the one thing on the page with colour (the one
+       exception is the gold swatch of the picked building, the model's own gold). The dark
        colours apply when <html> has data-theme="dark"; the script in <head> sets it from the
        visitor's choice in the panel (System, Light or Dark). The model sits on a lit "table" so it has a surface even
        before it has loaded. Text colours were checked for WCAG AA against their surface. */
@@ -53,6 +54,10 @@
       --grid-major: rgb(0 0 0 / 0.1);
       --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.08);
       --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.04), 0 12px 32px -8px rgb(0 0 0 / 0.14);
+      --tab-shadow: var(--shadow-sm);
+      --gold: #FFCC33;                  /* UMN gold, the picked building in the model; nowhere else */
+      --mono: "Geist Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
@@ -73,12 +78,13 @@
       --grid-major: rgb(255 255 255 / 0.09);
       --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
       --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.2), 0 16px 40px -8px rgb(0 0 0 / 0.6);
+      --tab-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);   /* dark: a surface step, not a shadow */
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0; background: var(--bg); color: var(--foreground);
-      font: 14px/1.5 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+      font: 14px/20px Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
     }
     /* One surface: the panel is a sidebar on the left edge and the model view fills the rest.
        The grid is on #app, not on body: browser extensions add their own elements to
@@ -89,7 +95,7 @@
     #app {
       --panel: min(var(--panel-w, 380px), 60vw);
       position: relative; display: grid; grid-template-columns: var(--panel) minmax(0, 1fr); height: 100dvh;
-      transition: grid-template-columns 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: grid-template-columns 0.3s var(--ease);
     }
     a { color: inherit; text-underline-offset: 4px; text-decoration-color: var(--input-border); }
     a:hover { text-decoration-color: currentColor; }
@@ -110,26 +116,21 @@
       cursor: col-resize; touch-action: none; outline: none;
     }
     #panel-resize::after {
-      content: ""; position: absolute; inset: 0 4px; background: var(--ring); opacity: 0; transition: opacity 0.15s;
+      content: ""; position: absolute; inset: 0 4px; background: var(--ring); opacity: 0; transition: opacity 0.15s var(--ease);
     }
     #panel-resize:hover::after, #panel-resize:focus-visible::after, .resizing #panel-resize::after { opacity: 0.45; }
     .resizing { cursor: col-resize; user-select: none; -webkit-user-select: none; }
     .resizing #app { transition: none; }
     #panel > section { display: grid; gap: 16px; }
     /* Title first, the sprint badge beside it (it is a status, not a heading). */
-    #panel header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+    #panel header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
     #panel header h1 { order: -1; }
     #panel header p { flex-basis: 100%; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px 2px 7px;
-      background: var(--muted); border-radius: 999px;
-      color: var(--muted-foreground); font-size: 12px; font-weight: 500;
-    }
-    .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--foreground); }
-    h1 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; }
-    h2 { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+    .badge { color: var(--muted-foreground); font: 12px/16px var(--mono); }
+    h1 { margin: 0; font-size: 28px; font-weight: 500; line-height: 32px; letter-spacing: -0.01em; }
+    h2 { margin: 0 0 8px; font-size: 14px; font-weight: 500; }
     .muted { margin: 0; color: var(--muted-foreground); }
-    #panel header p { font-size: 15px; text-wrap: pretty; }
+    #panel header p { font-size: 15px; line-height: 22px; text-wrap: pretty; }
 
     /* Tabs keep their width and the row scrolls sideways when there are too many to fit. */
     .tabs {
@@ -137,91 +138,98 @@
       background: var(--muted); border-radius: 12px;
     }
     .tabs button {
-      flex: 1 0 auto; height: 34px; padding: 0 10px; white-space: nowrap;
+      flex: 1 0 auto; height: 32px; padding: 0 12px; white-space: nowrap;
       border: 0; border-radius: 8px;
       background: none; color: var(--muted-foreground); font: inherit; font-weight: 500; cursor: pointer;
-      transition: background-color 0.15s, color 0.15s;
+      transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
     }
     .tabs button:hover { color: var(--foreground); }
     .tabs button:focus-visible { outline-offset: -2px; }   /* the scrolling row would clip it outside */
     .tabs button[aria-selected="true"] {
-      background: var(--tab-active); color: var(--tab-active-text); font-weight: 600; box-shadow: var(--shadow-sm);
+      background: var(--tab-active); color: var(--tab-active-text); box-shadow: var(--tab-shadow);
     }
     #about { text-wrap: pretty; }
 
     /* Find a campus building: a text field with a list of matches under it (a combobox).
        The list is in the flow of the panel, not floating, so the scrolling panel never clips it. */
-    #find label { display: block; margin-bottom: 8px; font-weight: 600; }
+    #find label { display: block; margin-bottom: 8px; font-weight: 500; }
     #find-input {
-      width: 100%; height: 36px; padding: 0 10px; border: 1px solid var(--input-border); border-radius: 8px;
+      width: 100%; height: 36px; padding: 0 12px; border: 1px solid var(--input-border); border-radius: 8px;
       background: var(--card); color: inherit; font: inherit;
     }
     #find-input::placeholder { color: var(--muted-foreground); opacity: 1; }
     #find-list {
-      margin: 6px 0 0; padding: 4px; list-style: none; max-height: 264px; overflow-y: auto; scrollbar-width: thin;
+      margin: 8px 0 0; padding: 4px; list-style: none; max-height: 264px; overflow-y: auto; scrollbar-width: thin;
       background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-lg);
     }
-    #find-list li { padding: 7px 10px; border-radius: 6px; cursor: pointer; overflow-wrap: anywhere; }
+    #find-list li { padding: 8px 12px; border-radius: 6px; cursor: pointer; overflow-wrap: anywhere; }
     #find-list li:hover, #find-list li.active { background: var(--muted); }
-    #find-list small { color: var(--muted-foreground); }
-    #find-status { margin-top: 6px; font-size: 13px; }
+    #find-list small { color: var(--muted-foreground); font: 12px var(--mono); }
+    #find-status { margin-top: 8px; font-size: 13px; }
     #find-status:empty { display: none; }
 
     #facts { margin: 0; }
-    #facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 9px 0; border-top: 1px solid var(--border); }
+    #facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 0; border-top: 1px solid var(--border); }
     #facts div:last-child { border-bottom: 1px solid var(--border); }
     #facts dt { color: var(--muted-foreground); }
     #facts dd { margin: 0; font-weight: 500; text-align: right; }
-    #size { font-family: "Geist Mono", ui-monospace, monospace; font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; }
-    #building-search { min-width: 0; margin: 0; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+    #size, #area, #building-height, #building-footprint { font: 13px/20px var(--mono); font-variant-numeric: tabular-nums; }
+    /* The same gold as the highlighted building in the model, so the row and the building read as one. */
+    #building-name::before {
+      content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; vertical-align: -1px;
+      border-radius: 2px; background: var(--gold); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.16);
+    }
+    #building-search { min-width: 0; margin: 0; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
     #building-search:disabled { opacity: 0.55; }   /* until the model has loaded */
-    #building-search label { display: block; margin-bottom: 8px; font-weight: 600; }
+    #building-search label { display: block; margin-bottom: 8px; font-weight: 500; }
     .search-controls { display: flex; gap: 8px; }
     #search { min-width: 0; flex: 1; }
     #search, #clear-search, #pick {
-      height: 36px; padding: 0 10px; border: 1px solid var(--input-border); border-radius: 8px;
+      height: 36px; padding: 0 12px; border: 1px solid var(--input-border); border-radius: 8px;
       background: var(--card); color: inherit; font: inherit;
     }
     #search::placeholder { color: var(--muted-foreground); opacity: 1; }
-    #clear-search { cursor: pointer; font-weight: 500; }
+    #clear-search { cursor: pointer; font-weight: 500; transition: background-color 0.15s var(--ease); }
     #clear-search:hover { background: var(--muted); }
     #pick { width: 100%; margin-top: 8px; }
     #pick:empty { visibility: hidden; }   /* no options until the model has loaded; keeps its place */
-    #search-status { margin-top: 8px; min-height: 1.5em; font-size: 13px; }   /* keeps its line while it is empty */
+    #search-status { margin-top: 8px; min-height: 20px; font-size: 13px; font-variant-numeric: tabular-nums; }   /* keeps its line while it is empty */
     @media (pointer: coarse) {
       .tabs button, #search, #clear-search, #pick, #find-input, #ar-button, .segments label { height: auto; min-height: 44px; }
       #search, #pick, #find-input { font-size: 16px; }   /* under 16px iOS zooms in on focus */
-      #find-list li { padding: 11px 10px; }
+      #find-list li { padding: 12px; }
     }
 
     #ar-button {
       display: none; align-items: center; justify-content: center; gap: 10px;
       width: 100%; height: 48px; border: 0; border-radius: 12px;
       background: var(--primary); color: var(--primary-foreground);
-      font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
-      box-shadow: 0 1px 2px rgb(0 0 0 / 0.1), 0 8px 20px -8px rgb(0 0 0 / 0.35);
+      font: inherit; font-size: 16px; font-weight: 500; cursor: pointer;
+      box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
+      transition: opacity 0.15s var(--ease), transform 0.12s var(--ease);
     }
-    #ar-button svg { width: 20px; height: 20px; }
+    #ar-button svg { width: 18px; height: 18px; }
     #ar-button:hover { opacity: 0.88; }
+    #ar-button:active:not(:disabled) { transform: scale(0.98); }
     #ar-button:disabled { opacity: 0.6; cursor: progress; box-shadow: none; }
     /* Its heading is a button that opens and closes it. The body is a grid row that goes
        between 1fr and 0fr, which is what animates the height. */
-    #qr h2 { margin: 0; font-size: 15px; }
+    #qr h2 { margin: 0; font-size: 14px; }
     #qr-toggle {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 0;
       border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
     }
     #qr-toggle::after {   /* chevron: points down when closed, up when open */
-      content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px 3px;
-      border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; transition: rotate 0.3s, margin 0.3s;
+      content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px; translate: 0 -2px;
+      border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; transition: rotate 0.3s var(--ease), translate 0.3s var(--ease);
     }
-    #qr-toggle[aria-expanded="true"]::after { rotate: 225deg; margin-bottom: -3px; }
-    #qr-body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
-    #qr-body > div { display: flex; align-items: center; gap: 16px; min-height: 0; overflow: hidden; transition: opacity 0.2s; }
+    #qr-toggle[aria-expanded="true"]::after { rotate: 225deg; translate: 0 2px; }
+    #qr-body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.3s var(--ease); }
+    #qr-body > div { display: flex; align-items: center; gap: 16px; min-height: 0; overflow: hidden; transition: opacity 0.2s var(--ease); }
     #qr-body > div > * { margin-top: 12px; }   /* inside the clipped row, so it closes with it */
     #qr.closed #qr-body { grid-template-rows: 0fr; }
-    #qr.closed #qr-body > div { opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0s 0.3s; }
-    #qr p, #needs { font-size: 13px; }
+    #qr.closed #qr-body > div { opacity: 0; visibility: hidden; transition: opacity 0.2s var(--ease), visibility 0s 0.3s; }
+    #qr p, #needs { font-size: 13px; line-height: 20px; }
     #qr-code {
       flex: none; width: 112px; height: 112px; padding: 8px;
       background: #fff; border: 1px solid var(--border); border-radius: 10px;
@@ -230,25 +238,21 @@
     .can-ar #ar-button { display: flex; }
     .can-ar #qr { display: none; }
 
-    ol { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 10px; color: var(--muted-foreground); }
+    ol { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 8px; color: var(--muted-foreground); }
     ol li { display: flex; gap: 12px; counter-increment: step; }
-    ol li::before {
-      content: counter(step); flex: none; width: 22px; height: 22px;
-      display: grid; place-items: center; border-radius: 50%;
-      background: var(--muted); border: 1px solid var(--border); color: var(--foreground); font-size: 12px; font-weight: 600;
-    }
+    ol li::before { content: counter(step); flex: none; width: 12px; color: var(--foreground); font: 13px/20px var(--mono); }
 
     /* System / Light / Dark: radio buttons drawn as one segmented control. */
     #theme { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    #theme-label { font-weight: 600; }
+    #theme-label { font-weight: 500; }
     .segments { display: flex; padding: 4px; background: var(--muted); border-radius: 12px; }
     .segments label {
-      position: relative; display: grid; place-items: center; height: 30px; padding: 0 12px; border-radius: 8px;
-      color: var(--muted-foreground); font-weight: 500; cursor: pointer;
+      position: relative; display: grid; place-items: center; height: 32px; padding: 0 12px; border-radius: 8px;
+      color: var(--muted-foreground); font-weight: 500; cursor: pointer; transition: color 0.15s var(--ease);
     }
     .segments input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }   /* still gets the keyboard */
     .segments label:hover { color: var(--foreground); }
-    .segments label:has(:checked) { background: var(--tab-active); color: var(--tab-active-text); font-weight: 600; box-shadow: var(--shadow-sm); }
+    .segments label:has(:checked) { background: var(--tab-active); color: var(--tab-active-text); box-shadow: var(--tab-shadow); }
     .segments label:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: -2px; }
 
     #panel footer { padding-top: 16px; border-top: 1px solid var(--border); font-size: 12px; }
@@ -271,14 +275,17 @@
       position: absolute; z-index: 1; left: 16px; top: 16px; display: grid; place-items: center;
       width: 40px; height: 40px; padding: 0; border: 1px solid var(--border); border-radius: 12px;
       background: var(--card); color: inherit; box-shadow: var(--shadow-sm); cursor: pointer;
+      transition: background-color 0.15s var(--ease);
     }
     #panel-toggle:hover, #back:hover { background: var(--muted); }
     /* On a campus building's page: back to the first model. Beside the panel button. */
     #back {
-      position: absolute; z-index: 1; left: 64px; top: 16px; height: 40px; padding: 0 14px;
-      border: 1px solid var(--border); border-radius: 12px;
+      position: absolute; z-index: 1; left: 64px; top: 16px; display: flex; align-items: center; gap: 8px;
+      height: 40px; padding: 0 16px 0 12px; border: 1px solid var(--border); border-radius: 12px;
       background: var(--card); color: inherit; font: inherit; font-weight: 500; box-shadow: var(--shadow-sm); cursor: pointer;
+      transition: background-color 0.15s var(--ease);
     }
+    #back svg { flex: none; color: var(--muted-foreground); }
     @media (min-width: 768px) {
       /* visibility, not display: on wide screens the QR card lives in the panel but sits on the
          model view, and stays when the panel is hidden. */
@@ -287,7 +294,7 @@
       .no-panel #panel-resize { display: none; }
     }
     model-viewer {
-      width: 100%; height: 100%; background: transparent; transition: opacity 0.2s;
+      width: 100%; height: 100%; background: transparent; transition: opacity 0.2s var(--ease);
       --progress-bar-color: var(--primary); --progress-bar-height: 3px;
     }
     /* While the next model loads the previous one stays, dimmed; after a failure nothing is shown. */
@@ -296,7 +303,7 @@
     /* Loading and error messages, and the name of the highlighted building. */
     #note {
       position: absolute; left: 50%; bottom: 16px; translate: -50%; margin: 0;
-      width: max-content; max-width: calc(100% - 32px); padding: 6px 14px; pointer-events: none;
+      width: max-content; max-width: calc(100% - 32px); padding: 6px 16px; pointer-events: none;
       background: var(--card); border: 1px solid var(--border); border-radius: 999px; box-shadow: var(--shadow-lg);
       font-weight: 500; text-align: center;
     }
@@ -312,13 +319,13 @@
         /* Top right: the plate is a diamond on screen, so that corner is free; z-index puts it
            over #stage, which comes later. */
         position: absolute; z-index: 1; right: 16px; top: 16px; width: 236px; padding: 12px; visibility: visible;
-        background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-lg);
+        background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-lg);
       }
       body:not(.can-ar) #qr h2 { font-size: 13px; }
       body:not(.can-ar) #qr-body > div { gap: 12px; }
-      body:not(.can-ar) #qr-body > div > * { margin-top: 10px; }
-      body:not(.can-ar) #qr p { font-size: 12px; line-height: 1.4; }
-      body:not(.can-ar) #qr-code { width: 92px; height: 92px; padding: 6px; border-radius: 8px; }
+      body:not(.can-ar) #qr-body > div > * { margin-top: 12px; }
+      body:not(.can-ar) #qr p { font-size: 12px; line-height: 16px; }
+      body:not(.can-ar) #qr-code { width: 92px; height: 92px; padding: 6px; border-radius: 4px; }
     }
 
     /* Phones: model on top, edge to edge, and the panel as a sheet over its lower edge. */
@@ -368,7 +375,7 @@
       <fieldset id="building-search" hidden disabled>
         <label for="search">Search this model</label>
         <div class="search-controls">
-          <input id="search" type="search" placeholder="Enter a building name" aria-describedby="search-status" autocomplete="off">
+          <input id="search" type="search" placeholder="Building name" aria-describedby="search-status" autocomplete="off">
           <button id="clear-search" type="button">Clear</button>
         </div>
         <select id="pick" aria-label="Building"></select>
@@ -390,7 +397,7 @@
 
     <section id="ar">
       <button id="ar-button" disabled>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
         View in AR
       </button>
       <div id="qr">
@@ -429,9 +436,12 @@
 
   <div id="stage">
     <button id="panel-toggle" type="button" aria-controls="panel" aria-expanded="true" aria-label="Hide the panel" title="Hide the panel">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
     </button>
-    <button id="back" type="button" hidden></button>
+    <button id="back" type="button" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      <span id="back-label"></span>
+    </button>
     <model-viewer alt=""
                   ar ar-modes="webxr scene-viewer quick-look"
                   camera-controls disable-tap camera-orbit="-35deg 70deg 170%" max-camera-orbit="auto auto 300%"
@@ -474,9 +484,8 @@
     var buildings = [];
     var current;                       // models.json entry of the model on screen
     var ready = false;                 // current has loaded (viewer.loaded lags behind a change of src)
-    var picked = null;                 // highlighted building's material
+    var picked = null, pickedColor;    // highlighted building's material, and its own color
     var home = null;                   // on a campus building's page, that building: picked whenever no other is
-    var base = [];                     // by material index, buildings only: { color, mode } as loaded (see paint())
     var backTo = null;                 // the model "Open this building" left, which Back returns to
     var touch = matchMedia('(pointer: coarse)').matches;
     function byId(id) { return document.getElementById(id); }
@@ -497,7 +506,7 @@
         return building.label.toLowerCase().indexOf(text) >= 0;
       });
       pickList.innerHTML = '';
-      pickList.appendChild(new Option(matches.length ? 'Click one, or choose' : 'No buildings found', ''));
+      pickList.appendChild(new Option(matches.length ? 'Choose a building' : 'No buildings found', ''));
       matches.forEach(function (building) {
         // Keep the model's material index; the filtered position is different.
         pickList.appendChild(new Option(building.label, building.value));
@@ -511,30 +520,16 @@
     // Highlights one building (a material of the model) in solid UMN gold; null clears it.
     // The highlight is part of the model, so it is also there in AR.
     function pick(material) {
+      if (picked) picked.pbrMetallicRoughness.setBaseColorFactor(pickedColor);
       picked = material && isBuilding(material) ? material : home;
+      if (picked) {
+        pickedColor = picked.pbrMetallicRoughness.baseColorFactor.slice();
+        // Linear RGB of #ffcc33. The alpha of 1 makes the see-through building solid.
+        picked.pbrMetallicRoughness.setBaseColorFactor([1, 0.604, 0.033, 1]);
+      }
       pickList.value = picked ? viewer.model.materials.indexOf(picked) : '';
       note(picked ? picked.name || 'Unnamed building' : '');   // the list may be off screen on a phone
-      paint();
       showBuilding();
-    }
-
-    // The one place that colors buildings, always from the colors they loaded with:
-    // picked -> gold; else as loaded.
-    function paint() {
-      if (!ready) return;              // show() calls pick() while the old model is still there
-      viewer.model.materials.forEach(function (material, i) {
-        var b = base[i], color, mode;
-        if (!b) return;                // ground, paths, roads
-        if (material === picked) {
-          color = [1, 0.604, 0.033, 1];   // linear RGB of #ffcc33; alpha 1 makes it solid
-          mode = 'OPAQUE';
-        } else {
-          color = b.color;
-          mode = b.mode;
-        }
-        material.pbrMetallicRoughness.setBaseColorFactor(color);
-        material.setAlphaMode(mode);
-      });
     }
 
     // Size of each building in meters, by material index, read from the GLB itself:
@@ -612,13 +607,6 @@
       byId('qr-code').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
     }
 
-    // This page's address, so it can be shared: ?model=coffman opens the Coffman model,
-    // ?building=<OSM id> a campus building.
-    function pageUrl() {
-      if (!current.building) return current === models[0] ? location.pathname : '?model=' + encodeURIComponent(current.id);
-      return '?building=' + current.building;
-    }
-
     function show(m, from) {
       if (m === current) return;       // same src again fires no load event
       current = m;
@@ -663,8 +651,10 @@
       });
       byId('find-input').value = m.building ? m.title : '';
       byId('back').hidden = !m.building;
-      byId('back').textContent = '← Back to ' + (backTo || models[0]).title;
-      history.replaceState(null, '', pageUrl());
+      byId('back-label').textContent = 'Back to ' + (backTo || models[0]).title;
+      // Keeps the address shareable: ?model=coffman opens the Coffman model, ?building=<OSM id> a campus building.
+      history.replaceState(null, '', m.building ? '?building=' + m.building :
+        m === models[0] ? location.pathname : '?model=' + encodeURIComponent(m.id));
       drawQr();
     }
 
@@ -683,22 +673,20 @@
       // A phone without AR is most often an in-app browser (opened from a chat or a QR scanner).
       if (touch && !viewer.canActivateAR) byId('qr-title').textContent = 'AR is not available in this browser';
 
-      // The colors paint() starts from, before anything changes them.
-      base = viewer.model.materials.map(function (material) {
-        return isBuilding(material) ?
-          { color: material.pbrMetallicRoughness.baseColorFactor.slice(), mode: material.getAlphaMode() } : null;
-      });
       // A campus building's page is about that building, so it starts picked (its height and
       // footprint show) and comes back when the pick is cleared. The exporter wrote it solid gold
-      // (alpha 1; the others are see-through). Its own colour becomes a neighbour's blue, so that
-      // only one building is gold while a neighbour is picked.
+      // (alpha 1, opaque; the others are see-through). Its own colour becomes a neighbour's
+      // see-through blue, so that only one building is gold while a neighbour is picked.
       if (current.building) {
         home = viewer.model.materials.filter(function (material) {
           return isBuilding(material) && material.pbrMetallicRoughness.baseColorFactor[3] === 1;
         })[0] || null;
-        if (home) base[viewer.model.materials.indexOf(home)] = { color: [0.14, 0.4, 0.93, 0.82], mode: 'BLEND' };
+        if (home) {
+          home.pbrMetallicRoughness.setBaseColorFactor([0.14, 0.4, 0.93, 0.82]);
+          home.setAlphaMode('BLEND');   // an opaque material ignores the alpha: it would stay solid blue
+        }
+        pick(null);
       }
-      pick(null);
 
       // The list does the same as clicking a building, and works from the keyboard.
       if (current.groupByCategory !== false) return;
